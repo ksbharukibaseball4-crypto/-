@@ -25,7 +25,7 @@ const out = {
     ussr: p(by(USSR)), usa: p(by(['United States of America'])), uk: p(by(['United Kingdom'])), france: p(fixRing({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[-4.8, 48.4], [-1.6, 43.4], [3.2, 42.4], [7.6, 43.8], [6.1, 46.3], [8.2, 48.9], [5.8, 49.5], [2.5, 51.1], [-1.4, 49.7], [-4.8, 48.4]]] } })) , manchuria: p(manchuria),
   },
   labels: Object.fromEntries(Object.entries({
-    japan: [144.5, 37.5], korea: [123.2, 36.8], manchuria: [126, 47], china: [106, 33], ussr: [100, 61], usa: [-99, 39], uk: [-2, 54], france: [2.3, 46.6], germany: [10.3, 51.1], pacific: [-170, 25], europe: [12, 50],
+    japan: [144.5, 37.5], korea: [123.2, 36.8], manchuria: [126, 47], china: [106, 33], ussr: [100, 61], usa: [-99, 39], uk: [-6.5, 57.5], france: [1.0, 45.2], germany: [14.5, 52.8], pacific: [-170, 25], europe: [12, 50],
     tokyo: [139.7, 35.7], asia: [128, 38], world: [150, 15],
   }).map(([k, v]) => [k, proj(v)])),
 };
