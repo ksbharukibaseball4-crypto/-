@@ -87,7 +87,19 @@ for y in years:
     rgba = np.zeros((H * SS, W * SS, 4), np.uint8)
     ring = cv2.dilate(m, np.ones((5 * SS, 5 * SS), np.uint8)) - m
     rgba[ring == 1] = (255, 255, 255, 255)
-    rgba[m == 1, :3] = tex[m == 1]; rgba[m == 1, 3] = 255
+    rgba[m == 1] = (74, 51, 214, 255)   # solid union-jack red
+    # one clean flag per large region
+    n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(m, np.ones((9, 9), np.uint8)))
+    for j in range(1, n):
+        comp = ((lab == j) & (m == 1)).astype(np.uint8)
+        if comp.sum() < 2600 * SS * SS: continue
+        dt = cv2.distanceTransform(comp, cv2.DIST_L2, 5); yy, xx = np.unravel_index(dt.argmax(), dt.shape)
+        fw = int(min(96 * SS, max(40 * SS, dt.max() * 2.6))); fh = fw // 2
+        fl = uj(fw, fh); b = 2 * SS
+        x0, y0 = xx - fw // 2, yy - fh // 2
+        cv2.rectangle(rgba, (x0 - b + 3 * SS, y0 - b + 3 * SS), (x0 + fw + b + 3 * SS, y0 + fh + b + 3 * SS), (20, 10, 10, 140), -1)
+        cv2.rectangle(rgba, (x0 - b, y0 - b), (x0 + fw + b, y0 + fh + b), (255, 255, 255, 255), -1)
+        rgba[y0:y0 + fh, x0:x0 + fw, :3] = fl; rgba[y0:y0 + fh, x0:x0 + fw, 3] = 255
     for nm, lo, la, s, e in DOTS:
         if s <= y < e:
             X, Y = px(lo, la); c = (int(X * SS), int(Y * SS))
