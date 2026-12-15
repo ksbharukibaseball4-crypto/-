@@ -1,0 +1,92 @@
+import React from 'react';
+import { AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import infoRaw from '../public/empire.json';
+
+export const FPS = 30;
+export const DUR = 32 * FPS;
+
+let started = false;
+(function loadFonts() {
+  if (started) return; started = true;
+  const h = delayRender('fonts');
+  const F: [string, string, string][] = [
+    ['Inter', 'Inter-Black.otf', '900'],
+    ['NotoJP', 'noto-sans-jp-japanese-700-normal.woff2', '700'], ['NotoJP', 'noto-sans-jp-japanese-900-normal.woff2', '900'],
+    ['NotoJP', 'noto-sans-jp-latin-700-normal.woff2', '700'], ['NotoJP', 'noto-sans-jp-latin-900-normal.woff2', '900'],
+  ];
+  Promise.all(F.map(([fam, file, w]) => new FontFace(fam, `url(${staticFile('fonts/' + file)})`, { weight: w }).load().then((f) => (document.fonts as unknown as { add: (x: FontFace) => void }).add(f))))
+    .then(() => continueRender(h)).catch(() => continueRender(h));
+})();
+
+type Info = { year: number; share: number };
+const INFO = infoRaw as Info[];
+const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+// the year never stops: piecewise-linear clock
+const KT = [0, 6, 20, 29, 32];
+const KY = [1600, 1750, 1920, 2000, 2025];
+const yearAt = (t: number) => interpolate(t, KT, KY, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+const timeOfYear = (y: number) => interpolate(y, KY, KT, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+const idxAt = (y: number) => { let i = 0; for (let k = 0; k < INFO.length; k++) if (y >= INFO[k].year) i = k; return i; };
+const PEAK = INFO.reduce((a, b) => (b.share > a.share ? b : a));
+const BG = '#0d1b2e';
+
+export const Empire: React.FC = () => {
+  const f = useCurrentFrame(); const t = f / FPS;
+  const yf = yearAt(t); const year = Math.floor(yf);
+  const i = idxAt(yf);
+  const tSwitch = timeOfYear(INFO[i].year);
+  const fade = i === 0 ? 1 : clamp((t - tSwitch) / 0.15);
+  // displayed share eases toward the current value
+  const prev = i > 0 ? INFO[i - 1].share : INFO[0].share;
+  const share = prev + (INFO[i].share - prev) * clamp((t - tSwitch) / 0.3);
+  const peakT = timeOfYear(PEAK.year);
+  const peak = clamp((t - peakT) / 0.2) * clamp(1 - (t - peakT - 2.2) / 0.4);
+  const hook = clamp(1 - (t - 2.6) / 0.4);
+  const end = clamp((t - 29.3) / 0.5);
+  return (
+    <AbsoluteFill style={{ background: BG, fontFamily: 'NotoJP', color: '#fff' }}>
+      {/* title + year */}
+      <div style={{ position: 'absolute', top: 150, width: 1080, textAlign: 'center' }}>
+        <div style={{ fontWeight: 900, fontSize: 64, letterSpacing: 4 }}>大英帝国</div>
+        <div style={{ fontFamily: 'Inter', fontWeight: 900, fontSize: 250, lineHeight: 1.05, letterSpacing: -6, fontVariantNumeric: 'tabular-nums' }}>{year}</div>
+      </div>
+      {/* map */}
+      <div style={{ position: 'absolute', top: 640, left: 0, width: 1080, height: 510, transform: 'scale(1.11)', transformOrigin: '575px 255px' }}>
+        <Img src={staticFile('img/base.png')} style={{ position: 'absolute', width: 1080, height: 510 }} />
+        {i > 0 && <Img src={staticFile(`img/emp_${INFO[i - 1].year}.png`)} style={{ position: 'absolute', width: 1080, height: 510 }} />}
+        <Img src={staticFile(`img/emp_${INFO[i].year}.png`)} style={{ position: 'absolute', width: 1080, height: 510, opacity: fade }} />
+      </div>
+      {/* share */}
+      <div style={{ position: 'absolute', top: 1250, left: 80, width: 920 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+          <span style={{ fontWeight: 900, fontSize: 52 }}>世界の陸地の</span>
+          <span style={{ fontFamily: 'Inter', fontWeight: 900, fontSize: 170, lineHeight: 1, color: share > 15 ? '#ff5468' : '#fff' }}>{share.toFixed(share < 1 ? 1 : 0)}<span style={{ fontSize: 90 }}>%</span></span>
+        </div>
+        <div style={{ height: 30, borderRadius: 15, background: '#2a3753', marginTop: 18, overflow: 'hidden' }}>
+          <div style={{ width: `${(share / 30) * 100}%`, height: '100%', background: '#ff5468', borderRadius: 15 }} />
+        </div>
+        <div style={{ position: 'relative', height: 0 }}>
+          <div style={{ position: 'absolute', left: `${(25 / 30) * 100}%`, top: 8, transform: 'translateX(-50%)', fontWeight: 700, fontSize: 30, color: '#8aa0c4' }}>▲ 1/4</div>
+        </div>
+      </div>
+      {/* peak badge */}
+      {peak > 0 && <div style={{ position: 'absolute', top: 1580, width: 1080, textAlign: 'center', opacity: peak, transform: `scale(${0.8 + 0.2 * peak})` }}>
+        <span style={{ background: '#ff5468', borderRadius: 18, padding: '12px 34px', fontWeight: 900, fontSize: 56 }}>最大！ 世界の約4分の1</span>
+      </div>}
+      {/* hook */}
+      {hook > 0 && <div style={{ position: 'absolute', top: 1580, width: 1080, textAlign: 'center', opacity: hook }}>
+        <span style={{ background: 'rgba(13,27,46,0.9)', border: '3px solid #fff', borderRadius: 18, padding: '12px 34px', fontWeight: 900, fontSize: 56 }}>最大から消滅まで</span>
+      </div>}
+      {/* end */}
+      {end > 0 && <div style={{ position: 'absolute', top: 1580, width: 1080, textAlign: 'center', opacity: end }}>
+        <span style={{ background: 'rgba(13,27,46,0.9)', border: '3px solid #fff', borderRadius: 18, padding: '12px 34px', fontWeight: 900, fontSize: 52 }}>残ったのは、小さな島だけ</span>
+      </div>}
+      <div style={{ position: 'absolute', bottom: 40, width: 1080, textAlign: 'center', color: '#55688a', fontSize: 22, fontWeight: 700 }}>現在の国境で表示した概略図・年は簡略化／地図データ: historical-basemaps（A. Ourednik）</div>
+      <Audio src={staticFile('sfx/beat.wav')} volume={(fr) => 0.5 * clamp((DUR - fr) / 45)} />
+      {Array.from({ length: 43 }, (_, k) => 1610 + k * 10).map((y, k) => <Sequence key={'t' + y} from={Math.round(timeOfYear(y) * FPS)} durationInFrames={6}><Audio src={staticFile(k % 2 ? 'sfx/tick.wav' : 'sfx/tick2.wav')} volume={0.25} /></Sequence>)}
+      {INFO.slice(1).map((it, k) => { const d = it.share - INFO[k].share; if (Math.abs(d) < 0.6) return null; return <Sequence key={'c' + it.year} from={Math.round(timeOfYear(it.year) * FPS)} durationInFrames={40}><Audio src={staticFile(d > 0 ? 'sfx/pop_hi.wav' : 'sfx/down.wav')} volume={d > 0 ? 0.5 : 0.4} /></Sequence>; })}
+      <Sequence from={Math.round(peakT * FPS)} durationInFrames={60}><Audio src={staticFile('sfx/glass.wav')} volume={0.45} /></Sequence>
+      <Sequence from={Math.round(29.3 * FPS)} durationInFrames={40}><Audio src={staticFile('sfx/stamp.wav')} volume={0.45} /></Sequence>
+    </AbsoluteFill>
+  );
+};
