@@ -33,7 +33,7 @@ const BG = '#0d1b2e';
 const EVENTS: [number, number, string][] = [
   [1600, 1, 'イングランドとアイルランドから始まる'],
   [1650, 1, '北米の東海岸に植民地をつくる'],
-  [1763, 1, 'フランスに勝ってカナダ獲得、インド支配も始まる'],
+  [1763, 1, 'カナダを獲得、インド支配も始まる'],
   [1783, -1, 'アメリカが独立'],
   [1788, 1, 'オーストラリアへの入植が始まる'],
   [1806, 1, '南アフリカのケープを占領'],
@@ -57,7 +57,8 @@ export const Empire: React.FC = () => {
   const prev = i > 0 ? INFO[i - 1].share : INFO[0].share;
   const share = prev + (INFO[i].share - prev) * clamp((t - tSwitch) / 0.3);
   const peakT = timeOfYear(PEAK.year);
-  const peak = clamp((t - peakT) / 0.2) * clamp(1 - (t - peakT - 2.2) / 0.4);
+  const peakEnd = Math.min(peakT + 2.2, timeOfYear(1931) - 0.3);
+  const peak = clamp((t - peakT) / 0.2) * clamp(1 - (t - peakEnd) / 0.3);
   const hook = clamp(1 - (t - 2.6) / 0.4);
   const end = clamp((t - 29.9) / 0.5);
   // each reason stays at least 1.0 s
