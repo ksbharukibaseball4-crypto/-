@@ -22,13 +22,30 @@ type Info = { year: number; share: number };
 const INFO = infoRaw as Info[];
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 // the year never stops: piecewise-linear clock
-const KT = [0, 6, 20, 29, 32];
-const KY = [1600, 1750, 1920, 2000, 2025];
+const KT = [0, 6, 17, 27, 32];
+const KY = [1600, 1750, 1900, 1970, 2025];
 const yearAt = (t: number) => interpolate(t, KT, KY, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 const timeOfYear = (y: number) => interpolate(y, KY, KT, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 const idxAt = (y: number) => { let i = 0; for (let k = 0; k < INFO.length; k++) if (y >= INFO[k].year) i = k; return i; };
 const PEAK = INFO.reduce((a, b) => (b.share > a.share ? b : a));
 const BG = '#0d1b2e';
+// why the territory changed: [year shown from, +1 gain / -1 loss, text]
+const EVENTS: [number, number, string][] = [
+  [1600, 1, 'イングランドとアイルランドから始まる'],
+  [1650, 1, '北米の東海岸に植民地をつくる'],
+  [1763, 1, 'フランスに勝ってカナダ獲得、インド支配も始まる'],
+  [1783, -1, 'アメリカが独立'],
+  [1788, 1, 'オーストラリアへの入植が始まる'],
+  [1806, 1, '南アフリカのケープを占領'],
+  [1840, 1, 'ニュージーランドを植民地に'],
+  [1882, 1, 'エジプトを占領、アフリカ分割へ'],
+  [1914, 1, '第一次世界大戦 → 敗戦国の領土を獲得'],
+  [1922, -1, 'アイルランドとエジプトが独立'],
+  [1931, -1, 'カナダ・オーストラリアなどが独立'],
+  [1947, -1, 'インドとパキスタンが独立'],
+  [1957, -1, 'アフリカの国々が次々に独立'],
+  [1997, -1, '香港を中国に返還'],
+];
 
 export const Empire: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
@@ -42,7 +59,12 @@ export const Empire: React.FC = () => {
   const peakT = timeOfYear(PEAK.year);
   const peak = clamp((t - peakT) / 0.2) * clamp(1 - (t - peakT - 2.2) / 0.4);
   const hook = clamp(1 - (t - 2.6) / 0.4);
-  const end = clamp((t - 29.3) / 0.5);
+  const end = clamp((t - 29.9) / 0.5);
+  // each reason stays at least 1.0 s
+  const starts: number[] = []; EVENTS.forEach(([y], k) => starts.push(Math.max(timeOfYear(y), k ? starts[k - 1] + 1.0 : 0)));
+  let ev = 0; for (let k = 0; k < EVENTS.length; k++) if (t >= starts[k]) ev = k;
+  const evT = starts[ev];
+  const evIn = clamp((t - evT) / 0.18);
   return (
     <AbsoluteFill style={{ background: BG, fontFamily: 'NotoJP', color: '#fff' }}>
       {/* title + year */}
@@ -50,8 +72,14 @@ export const Empire: React.FC = () => {
         <div style={{ fontWeight: 900, fontSize: 64, letterSpacing: 4 }}>大英帝国</div>
         <div style={{ fontFamily: 'Inter', fontWeight: 900, fontSize: 250, lineHeight: 1.05, letterSpacing: -6, fontVariantNumeric: 'tabular-nums' }}>{year}</div>
       </div>
+      {/* why */}
+      <div style={{ position: 'absolute', top: 520, width: 1080, display: 'flex', justifyContent: 'center' }}>
+        <div key={ev} style={{ display: 'flex', alignItems: 'center', gap: 14, background: EVENTS[ev][1] > 0 ? '#ff5468' : '#3d4b69', borderRadius: 16, padding: '10px 28px', fontWeight: 900, fontSize: 44, opacity: evIn, transform: `translateY(${(1 - evIn) * 16}px)` }}>
+          <span style={{ fontSize: 36 }}>{EVENTS[ev][1] > 0 ? '▲' : '▼'}</span>{EVENTS[ev][2]}
+        </div>
+      </div>
       {/* map */}
-      <div style={{ position: 'absolute', top: 640, left: 0, width: 1080, height: 510, transform: 'scale(1.11)', transformOrigin: '575px 255px' }}>
+      <div style={{ position: 'absolute', top: 660, left: 0, width: 1080, height: 510, transform: 'scale(1.11)', transformOrigin: '575px 255px' }}>
         <Img src={staticFile('img/base.png')} style={{ position: 'absolute', width: 1080, height: 510 }} />
         {i > 0 && <Img src={staticFile(`img/emp_${INFO[i - 1].year}.png`)} style={{ position: 'absolute', width: 1080, height: 510 }} />}
         <Img src={staticFile(`img/emp_${INFO[i].year}.png`)} style={{ position: 'absolute', width: 1080, height: 510, opacity: fade }} />
@@ -86,7 +114,7 @@ export const Empire: React.FC = () => {
       {Array.from({ length: 43 }, (_, k) => 1610 + k * 10).map((y, k) => <Sequence key={'t' + y} from={Math.round(timeOfYear(y) * FPS)} durationInFrames={6}><Audio src={staticFile(k % 2 ? 'sfx/tick.wav' : 'sfx/tick2.wav')} volume={0.25} /></Sequence>)}
       {INFO.slice(1).map((it, k) => { const d = it.share - INFO[k].share; if (Math.abs(d) < 0.6) return null; return <Sequence key={'c' + it.year} from={Math.round(timeOfYear(it.year) * FPS)} durationInFrames={40}><Audio src={staticFile(d > 0 ? 'sfx/pop_hi.wav' : 'sfx/down.wav')} volume={d > 0 ? 0.5 : 0.4} /></Sequence>; })}
       <Sequence from={Math.round(peakT * FPS)} durationInFrames={60}><Audio src={staticFile('sfx/glass.wav')} volume={0.45} /></Sequence>
-      <Sequence from={Math.round(29.3 * FPS)} durationInFrames={40}><Audio src={staticFile('sfx/stamp.wav')} volume={0.45} /></Sequence>
+      <Sequence from={Math.round(29.9 * FPS)} durationInFrames={40}><Audio src={staticFile('sfx/stamp.wav')} volume={0.45} /></Sequence>
     </AbsoluteFill>
   );
 };
