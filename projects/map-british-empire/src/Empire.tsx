@@ -22,8 +22,8 @@ type Info = { year: number; share: number };
 const INFO = infoRaw as Info[];
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 // the year never stops: piecewise-linear clock
-const KT = [0, 6, 17, 27, 32];
-const KY = [1600, 1750, 1900, 1970, 2025];
+const KT = [0, 6, 17, 27, 31.6];
+const KY = [1600, 1750, 1900, 1970, 2026];
 const yearAt = (t: number) => interpolate(t, KT, KY, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 const timeOfYear = (y: number) => interpolate(y, KY, KT, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 const idxAt = (y: number) => { let i = 0; for (let k = 0; k < INFO.length; k++) if (y >= INFO[k].year) i = k; return i; };
@@ -82,7 +82,7 @@ export const Empire: React.FC = () => {
       {/* map */}
       <div style={{ position: 'absolute', top: 660, left: 0, width: 1080, height: 510, transform: 'scale(1.11)', transformOrigin: '575px 255px' }}>
         <Img src={staticFile('img/base.png')} style={{ position: 'absolute', width: 1080, height: 510 }} />
-        {i > 0 && <Img src={staticFile(`img/emp_${INFO[i - 1].year}.png`)} style={{ position: 'absolute', width: 1080, height: 510 }} />}
+        {i > 0 && fade < 1 && <Img src={staticFile(`img/emp_${INFO[i - 1].year}.png`)} style={{ position: 'absolute', width: 1080, height: 510, opacity: 1 - fade }} />}
         <Img src={staticFile(`img/emp_${INFO[i].year}.png`)} style={{ position: 'absolute', width: 1080, height: 510, opacity: fade }} />
       </div>
       {/* share */}
@@ -106,9 +106,14 @@ export const Empire: React.FC = () => {
       {hook > 0 && <div style={{ position: 'absolute', top: 1580, width: 1080, textAlign: 'center', opacity: hook }}>
         <span style={{ background: 'rgba(13,27,46,0.9)', border: '3px solid #fff', borderRadius: 18, padding: '12px 34px', fontWeight: 900, fontSize: 56 }}>最大から消滅まで</span>
       </div>}
+      {/* names of the remaining tiny territories */}
+      {end > 0 && [[495, 130, 'ジブラルタル', 'right'], [319, 145, 'バミューダ', 'left'], [490, 347, 'セントヘレナ', 'right'], [359, 484, 'フォークランド', 'right']].map(([x, y, nm, side]) => {
+        const sx = 575 + ((x as number) - 575) * 1.11, sy = 660 + 255 + ((y as number) - 255) * 1.11;
+        return <div key={nm as string} style={{ position: 'absolute', top: sy - 22, left: side === 'right' ? sx + 18 : undefined, right: side === 'left' ? 1080 - sx + 18 : undefined, opacity: end, fontWeight: 900, fontSize: 30, color: '#fff', textShadow: '0 0 6px #0d1b2e, 0 0 6px #0d1b2e, 0 0 6px #0d1b2e' }}>{nm}</div>;
+      })}
       {/* end */}
       {end > 0 && <div style={{ position: 'absolute', top: 1580, width: 1080, textAlign: 'center', opacity: end }}>
-        <span style={{ background: 'rgba(13,27,46,0.9)', border: '3px solid #fff', borderRadius: 18, padding: '12px 34px', fontWeight: 900, fontSize: 52 }}>残ったのは、小さな島だけ</span>
+        <span style={{ background: 'rgba(13,27,46,0.9)', border: '3px solid #fff', borderRadius: 18, padding: '12px 34px', fontWeight: 900, fontSize: 52 }}>今も残るのは、小さな島だけ</span>
       </div>}
       <div style={{ position: 'absolute', bottom: 40, width: 1080, textAlign: 'center', color: '#55688a', fontSize: 22, fontWeight: 700 }}>現在の国境で表示した概略図・年は簡略化／地図データ: historical-basemaps（A. Ourednik）</div>
       <Audio src={staticFile('sfx/beat.wav')} volume={(fr) => 0.5 * clamp((DUR - fr) / 45)} />
