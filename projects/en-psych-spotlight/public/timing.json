@@ -1,0 +1,50 @@
+[
+ {
+  "file": "audio/l00.wav",
+  "dur": 2.418
+ },
+ {
+  "file": "audio/l01.wav",
+  "dur": 2.805
+ },
+ {
+  "file": "audio/l02.wav",
+  "dur": 3.557
+ },
+ {
+  "file": "audio/l03.wav",
+  "dur": 3.746
+ },
+ {
+  "file": "audio/l04.wav",
+  "dur": 7.164
+ },
+ {
+  "file": "audio/l05.wav",
+  "dur": 2.302
+ },
+ {
+  "file": "audio/l06.wav",
+  "dur": 2.306
+ },
+ {
+  "file": "audio/l07.wav",
+  "dur": 2.872
+ },
+ {
+  "file": "audio/l08.wav",
+  "dur": 1.513
+ },
+ {
+  "file": "audio/l09.wav",
+  "dur": 4.813
+ },
+ {
+  "file": "audio/l10.wav",
+  "dur": 2.862
+ },
+ {
+  "file": "audio/l11.wav",
+  "dur": 3.146
+ }
+]
