@@ -7,5 +7,7 @@
 - 地図は現在の国境で表示した概略図です。中国の占領地の範囲は手描きの近似です。南西諸島の小島は円で表しています。年は簡略化しています。
 - 地図データは historical-basemaps（A. Ourednik, GPL-3.0）を使っています。
 
+英語版は `video_en.mp4`（コンポジション `JapanEN`）です。
+
 作り直す手順:
 `python tools/japan.py <geojsonフォルダ> public/img` → `npx remotion render Japan out/raw.mp4` → ffmpeg loudnorm（-14 LUFS）
