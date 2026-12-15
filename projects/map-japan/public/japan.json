@@ -1,0 +1,184 @@
+[
+ {
+  "year": 1868.0,
+  "file": "jp_1868.00.png",
+  "ratio": 0.97,
+  "ratioJ": 0.97,
+  "share": 0.26
+ },
+ {
+  "year": 1875.4,
+  "file": "jp_1875.40.png",
+  "ratio": 0.99,
+  "ratioJ": 0.99,
+  "share": 0.27
+ },
+ {
+  "year": 1876.0,
+  "file": "jp_1876.00.png",
+  "ratio": 0.99,
+  "ratioJ": 0.99,
+  "share": 0.27
+ },
+ {
+  "year": 1879.3,
+  "file": "jp_1879.30.png",
+  "ratio": 1.04,
+  "ratioJ": 1.04,
+  "share": 0.28
+ },
+ {
+  "year": 1895.3,
+  "file": "jp_1895.30.png",
+  "ratio": 1.13,
+  "ratioJ": 1.13,
+  "share": 0.3
+ },
+ {
+  "year": 1905.7,
+  "file": "jp_1905.70.png",
+  "ratio": 1.25,
+  "ratioJ": 1.25,
+  "share": 0.33
+ },
+ {
+  "year": 1910.6,
+  "file": "jp_1910.60.png",
+  "ratio": 1.84,
+  "ratioJ": 1.84,
+  "share": 0.49
+ },
+ {
+  "year": 1919.5,
+  "file": "jp_1919.50.png",
+  "ratio": 1.84,
+  "ratioJ": 1.84,
+  "share": 0.49
+ },
+ {
+  "year": 1932.2,
+  "file": "jp_1932.20.png",
+  "ratio": 4.66,
+  "ratioJ": 1.84,
+  "share": 1.25
+ },
+ {
+  "year": 1937.6,
+  "file": "jp_1937.60.png",
+  "ratio": 7.61,
+  "ratioJ": 1.84,
+  "share": 2.04
+ },
+ {
+  "year": 1940.7,
+  "file": "jp_1940.70.png",
+  "ratio": 7.93,
+  "ratioJ": 1.84,
+  "share": 2.12
+ },
+ {
+  "year": 1941.6,
+  "file": "jp_1941.60.png",
+  "ratio": 9.52,
+  "ratioJ": 1.84,
+  "share": 2.55
+ },
+ {
+  "year": 1941.95,
+  "file": "jp_1941.95.png",
+  "ratio": 9.52,
+  "ratioJ": 1.84,
+  "share": 2.55
+ },
+ {
+  "year": 1942.1,
+  "file": "jp_1942.10.png",
+  "ratio": 9.52,
+  "ratioJ": 1.84,
+  "share": 2.55
+ },
+ {
+  "year": 1942.2,
+  "file": "jp_1942.20.png",
+  "ratio": 17.53,
+  "ratioJ": 1.84,
+  "share": 4.69
+ },
+ {
+  "year": 1944.1,
+  "file": "jp_1944.10.png",
+  "ratio": 17.53,
+  "ratioJ": 1.84,
+  "share": 4.69
+ },
+ {
+  "year": 1944.5,
+  "file": "jp_1944.50.png",
+  "ratio": 17.53,
+  "ratioJ": 1.84,
+  "share": 4.69
+ },
+ {
+  "year": 1944.6,
+  "file": "jp_1944.60.png",
+  "ratio": 17.53,
+  "ratioJ": 1.84,
+  "share": 4.69
+ },
+ {
+  "year": 1944.7,
+  "file": "jp_1944.70.png",
+  "ratio": 17.53,
+  "ratioJ": 1.84,
+  "share": 4.69
+ },
+ {
+  "year": 1945.5,
+  "file": "jp_1945.50.png",
+  "ratio": 17.49,
+  "ratioJ": 1.8,
+  "share": 4.68
+ },
+ {
+  "year": 1945.6,
+  "file": "jp_1945.60.png",
+  "ratio": 17.49,
+  "ratioJ": 1.8,
+  "share": 4.68
+ },
+ {
+  "year": 1945.65,
+  "file": "jp_1945.65.png",
+  "ratio": 0.95,
+  "ratioJ": 0.95,
+  "share": 0.26
+ },
+ {
+  "year": 1946.1,
+  "file": "jp_1946.10.png",
+  "ratio": 0.93,
+  "ratioJ": 0.93,
+  "share": 0.25
+ },
+ {
+  "year": 1953.9,
+  "file": "jp_1953.90.png",
+  "ratio": 0.95,
+  "ratioJ": 0.95,
+  "share": 0.26
+ },
+ {
+  "year": 1968.5,
+  "file": "jp_1968.50.png",
+  "ratio": 0.95,
+  "ratioJ": 0.95,
+  "share": 0.26
+ },
+ {
+  "year": 1972.4,
+  "file": "jp_1972.40.png",
+  "ratio": 1.0,
+  "ratioJ": 1.0,
+  "share": 0.27
+ }
+]
