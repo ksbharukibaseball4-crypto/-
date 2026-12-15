@@ -10,3 +10,4 @@
 - 作り方：`python tools/empire.py <geojsonのフォルダ> public/img`（その後 510px に切り詰め）→ `npx remotion render Empire out/raw.mp4` → ffmpeg で -14 LUFS
 - 年号の下に「なぜ増えた／減ったか」を一言で表示（▲増えた理由は赤、▼減った理由は紺）。各説明は最低1秒表示。文言は `src/Empire.tsx` の EVENTS
 - 最後に、今も残る小さな海外領土（ジブラルタル・バミューダ・セントヘレナ・フォークランド）の点に名前を表示
+- 英語版：`npx remotion render EmpireEN` → `video_en.mp4`（同じ映像で文字だけ英語。文言は src/Empire.tsx の TX と EVENTS の4列目）
