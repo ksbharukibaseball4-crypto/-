@@ -202,9 +202,7 @@ def state(y):
 years = sorted({a for _, per, _ in R for _, a, b in per} | {b for _, per, _ in R for _, a, b in per if b < 2027} | {y for *_, y in DOTS})
 yy, xx = np.mgrid[0:h2, 0:w2]; hatch = (((xx + yy) // (5 * SS)) % 3 == 0)
 def ring_of(m, k): return (cv2.dilate(m, np.ones((k, k), np.uint8)) - m) == 1
-info = []
-for y in years:
-    st = state(y); C, J, T = st['C'], st['J'], st['T']
+def draw(y, C, J, T, fn):
     rgba = np.zeros((h2, w2, 4), np.float32)
     tx = tex[..., 0]
     # Chinese-controlled: red ink wash
@@ -225,14 +223,45 @@ for y in years:
         if y >= since:
             X, Y = proj(lo, la); c = (int(X * SS), int(Y * SS))
             cv2.circle(rgba, c, 6 * SS, (38, 52, 70, 255), -1, cv2.LINE_AA); cv2.circle(rgba, c, 4 * SS, (40, 40, 170, 255), -1, cv2.LINE_AA)
-    fn = f'cn_{y:.2f}.png'
     cv2.imwrite(f'{OUT}/{fn}', cv2.resize(np.clip(rgba, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_AREA))
     km2 = int(C.sum()) * (6371 / (SC * SS)) ** 2
     info.append({'year': round(float(y), 2), 'file': fn, 'share': round(100 * km2 / 148.9e6, 2), 'km2': int(km2)}); print(info[-1])
+info = []
+# ---------- ancient dynasties: approximate extents built from hand-drawn lon/lat blocks ----------
+PROPER = land & poly([(98.2, 40.0), (101, 39.2), (103.5, 38.4), (105, 38.2), (106.5, 39.3), (107.5, 38.2), (110.5, 39.5), (111.5, 40.6), (114, 40.9), (116, 40.6),
+                      (118, 40.4), (119.8, 40.0), (122, 40.0), (125, 33), (122, 27), (120.5, 23), (115, 21), (111.5, 17.8), (108.3, 17.8), (107.8, 21.5), (106, 22.6),
+                      (104, 22.7), (102, 22.0), (100, 21.4), (98.0, 24.2), (98.6, 27.6), (100.3, 28.3), (102.2, 29.4), (102.7, 32.0), (102.3, 34.3), (101.2, 35.8),
+                      (100.3, 37.4), (98.2, 39.3)]) & (1 - TWN)
+HEXI = land & poly([(93.5, 40.6), (97, 40.9), (100, 39.7), (103.6, 38.4), (104.6, 37.0), (103, 36.4), (100, 38.0), (97, 39.2), (93.5, 39.6)])
+LIAODONG = CHN & poly([(119.8, 40.0), (121, 42.3), (124.5, 42.6), (125.5, 40.3), (124.0, 39.6), (121, 38.6)])
+ORDOS = CHN & poly([(106.5, 39.3), (107.0, 41.0), (111.5, 41.0), (111.5, 40.6), (110.5, 39.5), (107.5, 38.2)])
+FUJIAN = PROPER & poly([(116.3, 28.3), (121, 28.3), (121, 23), (116.3, 23.5)])
+LINGNAN = PROPER & poly([(104.8, 25.6), (117.6, 25.6), (117.6, 17), (104.8, 17)]) & (1 - FUJIAN)
+YUNGUI = PROPER & poly([(97, 29.5), (109, 29.5), (109, 25.6), (104.8, 25.6), (104.8, 20), (97, 20)])
+YUNNAN = PROPER & poly([(97, 28.5), (104.5, 28.5), (104.5, 20), (97, 20)])
+QIN = (PROPER & (1 - (FUJIAN | LINGNAN | YUNGUI)) & poly([(103.9, 43), (126, 43), (126, 22), (103.9, 22)])) | LIAODONG | ORDOS
+LELANG = cm("Korea, Democratic People's Republic of") & poly([(124, 37.6), (129.5, 37.6), (129.5, 40.2), (124, 40.2)])
+TARIM = XJ & poly([(73, 43.3), (94.5, 43.3), (94.5, 35), (73, 35)])
+HAN = QIN | LINGNAN | FUJIAN | YUNGUI | HEXI | LELANG
+SUI = (PROPER & (1 - YUNNAN)) | HEXI | LIAODONG | ORDOS
+MANCHU_S = CHN & poly([(119.8, 40.0), (121, 43.5), (126, 45.5), (130.5, 43.5), (129.5, 42.3), (126, 40.0), (124.0, 39.6), (121, 38.6)])
+TANG = SUI | XJ | MNG | MANCHU_S | cm("Korea, Democratic People's Republic of") | ORDOS
+TANG_LATE = (PROPER & (1 - YUNNAN)) | ORDOS
+SONG = PROPER & (1 - YUNNAN) & (1 - poly([(112.5, 38.7), (120.5, 38.7), (120.5, 42), (112.5, 42)])) & (1 - poly([(95, 35.3), (106.7, 35.3), (106.7, 41), (95, 41)]))
+SSONG = SONG & poly([(100, 33.2), (104, 33.2), (106.5, 33.4), (111, 32.7), (114, 32.3), (117, 32.7), (120, 33.9), (123, 34.5), (123, 15), (100, 15)])
+YUAN = (CHN & (1 - XJ)) | MNG | OUTERM | TUVA
+MING = PROPER | LIAODONG | HEXI
+ANCIENT = [(-221, QIN), (-214, QIN | LINGNAN), (-111, HAN), (-60, HAN | TARIM), (220, HAN), (589, SUI), (660, TANG), (755, TANG_LATE),
+           (960, SONG), (1127, SSONG), (1279, YUAN), (1368, MING)]
+for k, (y, m) in enumerate(ANCIENT):
+    draw(y, m & land, Z(), Z(), f'an_{k:02d}.png')
+for y in years:
+    st = state(y)
+    draw(y, st['C'], st['J'], st['T'], f'cn_{y:.2f}.png')
 json.dump(info, open(f'{OUT}/../china.json', 'w'), indent=1)
 LAB = {}
 for name, lo, la in [('main', 99, 35), ('taiwan', 121, 21.3), ('mongolia', 103, 46.5), ('outerm', 133, 50.5), ('west', 78, 45.5), ('tibet', 88, 31.5),
                      ('manchu', 125.5, 45), ('occ', 116.5, 36.5), ('hk', 114.17, 22.3), ('macau', 113.55, 22.2), ('xj', 85, 41.5),
-                     ('ru', 100, 56), ('jp', 139, 37.5), ('kr', 127.8, 38.5), ('ecs', 127.5, 31.5), ('scs', 114, 16.5), ('in', 79, 22)]:
+                     ('ru', 100, 56), ('core', 109.5, 32.5), ('ss', 114.5, 27.5), ('xixia', 103.5, 39.8), ('liao', 119, 44.5), ('jin', 116, 38.5), ('jp', 139, 37.5), ('kr', 127.8, 38.5), ('ecs', 127.5, 31.5), ('scs', 114, 16.5), ('in', 79, 22)]:
     X, Y = proj(lo, la); LAB[name] = [round(float(X)), round(float(Y))]
 json.dump(LAB, open(f'{OUT}/../labels.json', 'w'), indent=1)
