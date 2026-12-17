@@ -64,7 +64,7 @@ export const Q2_NAMES = ['solid disc', 'hollow ring', 'solid ball'];
 export const Q2_FACTOR = [2 / 3, 1 / 2, 5 / 7];
 export const Q2_ANSWER = 2;
 export const Q2_R = 40;
-export const Q2_LANE = (i: number) => { const y0 = 610 + i * 205; return { a: [140, y0] as Pt, b: [890, y0 + 185] as Pt }; };
+export const Q2_LANE = (i: number) => { const y0 = 665 + i * 195; return { a: [140, y0] as Pt, b: [890, y0 + 185] as Pt }; };
 export const Q2_FINISH_X = 850;
 const laneLen = (() => { const { a, b } = Q2_LANE(0); return Math.hypot(b[0] - a[0], b[1] - a[1]); })();
 export const Q2_S0 = 70;
@@ -93,5 +93,6 @@ export const REVEAL = [GO + Q1_FINISH[Q1_ANSWER] + 0.15, GO + Q2_FINISH[Q2_ANSWE
 export const ANSWERS = [Q1_ANSWER, Q2_ANSWER, Q3_ANSWER];
 export const QUESTIONS = ['Which ball wins?', 'Which rolls down first?', 'Cut it. Where does it fly?'];
 export const ANSWER_TEXT = ['B wins!', 'C wins!', 'A!'];
+export const NOTE = ['', 'Same mass, same size', 'Seen from above'];
 export const REASON = ['Curve = faster start', 'Mass near center = faster', 'It keeps going straight'];
 export const IQ_ROWS: [string, string, string][] = [['1 right', 'IQ 80', '#8A8A99'], ['2 right', 'IQ 100', '#2EC4FF'], ['3 right', 'IQ 120', '#FFD23F']];

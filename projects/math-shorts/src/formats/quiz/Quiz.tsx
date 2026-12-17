@@ -81,7 +81,7 @@ const Q1Scene: React.FC<{ lt: number; rev: boolean }> = ({ lt, rev }) => {
         <circle cx={pos[0]} cy={pos[1]} r={24} fill={T.CHIP[i]} stroke="#fff" strokeWidth={i === T.Q1_ANSWER && rev ? 5 : 0} />
       </g>;
     })}
-    {rev && <g transform={`translate(${E[0] - 10},${E[1] - 70}) scale(${easeOutBack((lt - T.REVEAL[0]) / 0.4)})`}>
+    {rev && <g transform={`translate(${E[0] - 90},${E[1] - 62}) scale(${easeOutBack((lt - T.REVEAL[0]) / 0.4)})`}>
       <rect x={-56} y={-34} width={112} height={60} rx={14} fill={T.CHIP[1]} /><text x={0} y={12} fontFamily={FONT} fontWeight={900} fontSize={40} textAnchor="middle" fill={BG}>1st</text></g>}
   </svg>;
 };
@@ -113,7 +113,6 @@ const Q2Scene: React.FC<{ lt: number; rev: boolean }> = ({ lt, rev }) => {
           <text x={0} y={10} fontFamily={FONT} fontWeight={900} fontSize={34} textAnchor="middle" fill={place === 0 ? BG : '#fff'}>{['1st', '2nd', '3rd'][place]}</text></g>}
       </g>;
     })}
-    <Label x={W / 2} y={1225} t="same mass · same size" size={34} c="#777784" />
   </svg>;
 };
 
@@ -121,7 +120,7 @@ const Q3Scene: React.FC<{ lt: number; rev: boolean }> = ({ lt, rev }) => {
   const P = T.Q3P, R = T.Q3R, cut = lt >= T.Q3_CUT, ct = lt - T.Q3_CUT;
   const B: P = [P[0], P[1] + R];
   const ball = T.q3Ball(lt);
-  const opts: P[][] = [[B, [B[0] + 470, B[1]]], [B, [B[0], B[1] + 240]],
+  const opts: P[][] = [[B, [B[0] + 470, B[1]]], [B, [B[0], B[1] + 175]],
     Array.from({ length: 34 }, (_, i) => [P[0] + (R + i * 7) * Math.cos(Math.PI / 2 - i * 0.056), P[1] + (R + i * 7) * Math.sin(Math.PI / 2 - i * 0.056)] as P)];
   const tagPos: P[] = [[opts[0][1][0] + 10, opts[0][1][1] - 52], [opts[1][1][0] - 62, opts[1][1][1] - 12], [opts[2].at(-1)![0] + 48, opts[2].at(-1)![1] - 20]];
   const arr = Array.from({ length: 21 }, (_, i) => { const d = (-40 - i * 5) * Math.PI / 180; return [P[0] + (R + 46) * Math.cos(d), P[1] + (R + 46) * Math.sin(d)] as P; });
@@ -130,7 +129,6 @@ const Q3Scene: React.FC<{ lt: number; rev: boolean }> = ({ lt, rev }) => {
   const snap = cut ? clamp(ct / 0.08) : 0;
   const sx = P[0], sy = P[1] + R * 0.5;
   return <svg width={W} height={1920} style={{ position: 'absolute', left: 0, top: 0 }}>
-    <Label x={W / 2} y={560} t="seen from above" size={34} c="#777784" />
     <circle cx={P[0]} cy={P[1]} r={R} fill="none" stroke="#fff" strokeWidth={3} strokeDasharray="6 14" opacity={0.45} />
     <path d={path(arr)} fill="none" stroke={MUTED} strokeWidth={5} />
     <polygon points={`${e[0] + ux * 24},${e[1] + uy * 24} ${e[0] - uy * 14},${e[1] + ux * 14} ${e[0] + uy * 14},${e[1] - ux * 14}`} fill={MUTED} />
@@ -165,6 +163,7 @@ const Question: React.FC<{ i: number; lt: number }> = ({ i, lt }) => {
       {[0, 1, 2].map((k) => <span key={k} style={{ width: 18, height: 18, borderRadius: 9, background: k <= i ? '#fff' : '#3A3A46', display: 'inline-block' }} />)}
     </div>
     <Header text={T.QUESTIONS[i]} op={qOp} scale={0.94 + 0.06 * easeOutBack(lt / 0.45)} />
+    {T.NOTE[i] && <div style={{ position: 'absolute', top: 444, left: 0, width: W, textAlign: 'center', color: MUTED, fontWeight: 700, fontSize: 42, opacity: qOp }}>{T.NOTE[i]}</div>}
     {i === 0 && <Q1Scene lt={lt} rev={rev} />}
     {i === 1 && <Q2Scene lt={lt} rev={rev} />}
     {i === 2 && <Q3Scene lt={lt} rev={rev} />}
