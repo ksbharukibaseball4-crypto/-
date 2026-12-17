@@ -8,6 +8,8 @@ import { simulate } from '../src/formats/race/simulate';
 import { raceKey, raceNotes } from '../src/formats/race/sound';
 import { defaultGuessParams } from '../src/formats/guess/params';
 import { guessKey, guessNotes } from '../src/formats/guess/sound';
+import { SAND_KEY, sandNotes } from '../src/formats/sand/sound';
+import { DUR as SAND_DUR } from '../src/formats/sand/params';
 import { JAR_KEY, jarNotes } from '../src/formats/jar/sound';
 import { DUR as JAR_DUR } from '../src/formats/jar/params';
 import { METRO_KEY, metroNotes } from '../src/formats/metro/sound';
@@ -32,6 +34,8 @@ const seed = Number(seedS);
 let notes, key, file, dur;
 if (fmt === 'galton') {
   notes = galtonNotes(); key = GALTON_KEY; file = 'galton.wav'; dur = GALTON_DUR;
+} else if (fmt === 'sand') {
+  notes = sandNotes(); key = SAND_KEY; file = 'sand.wav'; dur = SAND_DUR;
 } else if (fmt === 'jar') {
   notes = jarNotes(); key = JAR_KEY; file = 'jar.wav'; dur = JAR_DUR;
 } else if (fmt === 'metro') {
@@ -54,6 +58,6 @@ if (fmt === 'galton') {
   const p = defaultGuessParams(seed, 30, answer); notes = guessNotes(p); key = guessKey(p); file = `guess_${seed}_${p.answer}.wav`; dur = p.duration;
 }
 const off = notes.filter((n) => !inScale(key, n.f));
-const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' || fmt === 'metro' || fmt === 'jar' ? { maxVoices: 20 } : {});
+const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' || fmt === 'metro' || fmt === 'jar' || fmt === 'sand' ? { maxVoices: 20 } : {});
 writeFileSync(`public/audio/${file}`, wavBytes(L, R));
 console.log(`${file}: key ${key}, ${notes.length} notes, ${off.length} off-scale`);
