@@ -39,7 +39,7 @@ export const Galton: React.FC<{ audio?: string }> = ({ audio }) => {
         {cu > 0 && <path d={curve} fill="none" stroke={GOLD} strokeWidth={2.4} opacity={0.9} filter="url(#g)" strokeDasharray={`${2400 * cu} 3000`} />}
       </svg>
       <Title text="Random" />
-      <Caption text="YET ALWAYS THIS SHAPE" top={1560} op={0.7 * cu} />
+      <Caption text="YET ALWAYS THIS SHAPE" top={462} op={0.7 * cu} />
     </AbsoluteFill>
   );
 };
