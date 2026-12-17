@@ -11,6 +11,8 @@ import { Metro } from './formats/metro/Metro';
 import { Jar } from './formats/jar/Jar';
 import { Sand } from './formats/sand/Sand';
 import { Corners } from './formats/corners/Corners';
+import { Frost } from './formats/frost/Frost';
+import { DUR as FROST_DUR } from './formats/frost/timing';
 import { DUR as CORNERS_DUR } from './formats/corners/game';
 import { DUR as SAND_DUR } from './formats/sand/params';
 import { DUR as JAR_DUR } from './formats/jar/params';
@@ -34,6 +36,8 @@ const GUESS_SEED = 7, GUESS_ANSWER = 'cat';   // run `npm run audio` after chang
 export const Root: React.FC = () => (<>
   <Composition id="Galton" component={Galton} durationInFrames={GALTON_DUR * FPS} fps={FPS} width={1080} height={1920}
     defaultProps={{ audio: 'audio/galton.wav' }} />
+  <Composition id="Frost" component={Frost} durationInFrames={FROST_DUR * FPS} fps={FPS} width={1080} height={1920}
+    defaultProps={{ audio: 'audio/frost.wav' }} />
   <Composition id="Corners" component={Corners} durationInFrames={CORNERS_DUR * FPS} fps={FPS} width={1080} height={1920}
     defaultProps={{ audio: 'audio/corners.wav' }} />
   <Composition id="Sand" component={Sand} durationInFrames={SAND_DUR * FPS} fps={FPS} width={1080} height={1920}
