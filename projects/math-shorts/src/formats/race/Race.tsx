@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { FONT, loadFonts } from '../../lib/fonts';
 import { clamp, easeOutBack, easeOutCubic } from '../../lib/easing';
-import { SAFE_CX } from '../../lib/safeZone';
+import { W } from '../../lib/safeZone';
 import { FPS, simulateCached } from './simulate';
 import type { RaceParams } from './params';
 
@@ -32,12 +32,16 @@ export const Race: React.FC<{ params: RaceParams }> = ({ params: p }) => {
   return (
     <AbsoluteFill style={{ background: BG, fontFamily: FONT }}>
       {/* header: visible from frame 0 (thumbnail) */}
-      <div style={{ position: 'absolute', top: 290, left: 0, width: SAFE_CX * 2, textAlign: 'center', color: '#fff', fontWeight: 900, fontSize: 104, letterSpacing: -2,
-        transform: `scale(${0.92 + 0.08 * intro})`, opacity: won ? clamp(1 - wonT / 0.3) : 1 }}>Pick a color</div>
-      <div style={{ position: 'absolute', top: 440, left: 0, width: SAFE_CX * 2, display: 'flex', justifyContent: 'center', gap: 44, opacity: won ? clamp(1 - wonT / 0.3) : 1 }}>
+      <div style={{ position: 'absolute', top: 272, left: 0, width: W, textAlign: 'center', color: '#fff', fontWeight: 900, fontSize: 86, letterSpacing: -2,
+        transform: `scale(${0.92 + 0.08 * intro})`, opacity: won ? clamp(1 - wonT / 0.18) : 1 }}>Which color escapes?</div>
+      <div style={{ position: 'absolute', top: 384, left: 0, width: W, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18, color: '#fff', fontWeight: 700, fontSize: 50,
+        opacity: won ? clamp(1 - wonT / 0.18) : 1 }}>
+        Guess right =<span style={{ background: '#fff', color: BG, fontWeight: 900, borderRadius: 14, padding: '2px 18px' }}>IQ 120</span>
+      </div>
+      <div style={{ position: 'absolute', top: 480, left: 0, width: W, display: 'flex', justifyContent: 'center', gap: 44, opacity: won ? clamp(1 - wonT / 0.18) : 1 }}>
         {p.colors.map((c, i) => {
           const pop = easeOutBack((t - 0.1 - i * 0.08) / 0.4);
-          return <div key={i} style={{ width: 64, height: 64, borderRadius: 32, background: c, transform: `scale(${f === 0 ? 1 : Math.max(0.0001, pop)})` }} />;
+          return <div key={i} style={{ width: 60, height: 60, borderRadius: 30, background: c, transform: `scale(${f === 0 ? 1 : Math.max(0.0001, pop)})` }} />;
         })}
       </div>
       <svg width={1080} height={1920} style={{ position: 'absolute', left: 0, top: 0 }}>
@@ -57,12 +61,17 @@ export const Race: React.FC<{ params: RaceParams }> = ({ params: p }) => {
       </svg>
       {/* winner */}
       {won && (() => {
-        const pop = easeOutBack(wonT / 0.45); const pulse = 1 + 0.05 * Math.sin(wonT * Math.PI * 2 * 1.2) * clamp(wonT / 0.5);
+        const pop = easeOutBack((wonT - 0.18) / 0.45); const pulse = 1 + 0.05 * Math.sin(wonT * Math.PI * 2 * 1.2) * clamp(wonT / 0.5);
+        const sub = easeOutBack((wonT - 0.68) / 0.45);
         return <>
-          <div style={{ position: 'absolute', top: 300, left: 0, width: SAFE_CX * 2, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34,
+          <div style={{ position: 'absolute', top: 280, left: 0, width: W, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 30,
             transform: `scale(${pop * pulse})` }}>
-            <div style={{ width: 150, height: 150, borderRadius: 75, background: wc }} />
-            <div style={{ color: wc, fontWeight: 900, fontSize: 150, letterSpacing: -4 }}>1st</div>
+            <div style={{ width: 120, height: 120, borderRadius: 60, background: wc }} />
+            <div style={{ color: wc, fontWeight: 900, fontSize: 112, letterSpacing: -3 }}>escapes!</div>
+          </div>
+          <div style={{ position: 'absolute', top: 440, left: 0, width: W, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18, color: '#fff', fontWeight: 700, fontSize: 54,
+            transform: `scale(${Math.max(0.0001, sub)})` }}>
+            Got it? You're<span style={{ background: wc, color: BG, fontWeight: 900, borderRadius: 14, padding: '2px 18px' }}>IQ 120</span>
           </div>
         </>;
       })()}

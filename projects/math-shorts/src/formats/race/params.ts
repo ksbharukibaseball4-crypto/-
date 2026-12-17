@@ -1,4 +1,4 @@
-import { SAFE_CX } from '../../lib/safeZone';
+import { W } from '../../lib/safeZone';
 
 export type RaceParams = {
   seed: number;
@@ -20,7 +20,7 @@ export const PALETTE_NAMES = ['red', 'blue', 'yellow', 'green'];
 
 export const defaultRaceParams = (seed: number, duration = 30): RaceParams => ({
   seed, duration, startAt: 1.5,
-  cx: SAFE_CX, cy: 985, R: 380, r: 29,
+  cx: W / 2, cy: 985, R: 380, r: 29,
   gapHalf: 0.13, omega: 0.84, gravity: 1400,
   vMin: 700, vMax: 1120,
   colors: PALETTE, names: PALETTE_NAMES,
