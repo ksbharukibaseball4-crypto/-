@@ -8,6 +8,7 @@ import { simulate } from '../src/formats/race/simulate';
 import { raceKey, raceNotes } from '../src/formats/race/sound';
 import { defaultGuessParams } from '../src/formats/guess/params';
 import { guessKey, guessNotes } from '../src/formats/guess/sound';
+import { SAMEDROP_KEY, samedropNotes } from '../src/formats/samedrop/sound';
 import { PGALTON_KEY, pgaltonNotes } from '../src/formats/pgalton/sound';
 import { PATHS_KEY, pathsNotes } from '../src/formats/paths/sound';
 import { DUR as PATHS_DUR } from '../src/formats/paths/walk';
@@ -41,6 +42,8 @@ const seed = Number(seedS);
 let notes, key, file, dur;
 if (fmt === 'galton') {
   notes = galtonNotes(); key = GALTON_KEY; file = 'galton.wav'; dur = GALTON_DUR;
+} else if (fmt === 'samedrop') {
+  notes = samedropNotes(); key = SAMEDROP_KEY; file = 'samedrop.wav'; dur = 20;
 } else if (fmt === 'pgalton') {
   notes = pgaltonNotes(17); key = PGALTON_KEY; file = 'pgalton.wav'; dur = 20;
 } else if (fmt === 'paths') {
@@ -73,6 +76,6 @@ if (fmt === 'galton') {
   const p = defaultGuessParams(seed, 30, answer); notes = guessNotes(p); key = guessKey(p); file = `guess_${seed}_${p.answer}.wav`; dur = p.duration;
 }
 const off = notes.filter((n) => !inScale(key, n.f));
-const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' || fmt === 'metro' || fmt === 'jar' || fmt === 'sand' || fmt === 'corners' || fmt === 'frost' || fmt === 'paths' || fmt === 'pgalton' ? { maxVoices: 20 } : {});
+const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' || fmt === 'metro' || fmt === 'jar' || fmt === 'sand' || fmt === 'corners' || fmt === 'frost' || fmt === 'paths' || fmt === 'pgalton' || fmt === 'samedrop' ? { maxVoices: 20 } : {});
 writeFileSync(`public/audio/${file}`, wavBytes(L, R));
 console.log(`${file}: key ${key}, ${notes.length} notes, ${off.length} off-scale`);
