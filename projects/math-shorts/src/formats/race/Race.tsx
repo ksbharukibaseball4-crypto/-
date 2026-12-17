@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from 'remotion';
 import { FONT, loadFonts } from '../../lib/fonts';
 import { clamp, easeOutBack, easeOutCubic } from '../../lib/easing';
 import { W } from '../../lib/safeZone';
@@ -16,7 +16,7 @@ const arcPath = (cx: number, cy: number, R: number, a0: number, a1: number) => {
   return `M ${x0} ${y0} A ${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1}`;
 };
 
-export const Race: React.FC<{ params: RaceParams }> = ({ params: p }) => {
+export const Race: React.FC<{ params: RaceParams; audio?: string }> = ({ params: p, audio }) => {
   const f = useCurrentFrame(); const t = f / FPS;
   const sim = simulateCached(p);
   const fi = Math.min(f, sim.frames.length - 1);
@@ -31,6 +31,7 @@ export const Race: React.FC<{ params: RaceParams }> = ({ params: p }) => {
   const ripples = sim.events.filter((e) => e.type === 'wall' && t >= e.t && t - e.t < 0.35);
   return (
     <AbsoluteFill style={{ background: BG, fontFamily: FONT }}>
+      {audio && <Audio src={staticFile(audio)} />}
       {/* header: visible from frame 0 (thumbnail) */}
       <div style={{ position: 'absolute', top: 272, left: 0, width: W, textAlign: 'center', color: '#fff', fontWeight: 900, fontSize: 86, letterSpacing: -2,
         transform: `scale(${0.92 + 0.08 * intro})`, opacity: won ? clamp(1 - wonT / 0.18) : 1 }}>Which color escapes?</div>

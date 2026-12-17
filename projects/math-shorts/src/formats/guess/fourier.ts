@@ -24,11 +24,15 @@ export const resample = (pts: Pt[], n: number): Pt[] => {
  * DFT for k = -K..K. Terms are sorted by amplitude (k = 0, the centre, stays first);
  * circles smaller than minAmp (in output pixels) are dropped.
  */
+/** Outline resampled to N points, rotated so index 0 is the start point (box coordinates). */
+export const prepare = (pts: Pt[], N: number, startFrac: number): Pt[] => {
+  const z = resample(pts, N); const off = Math.floor(startFrac * N) % N;
+  return [...z.slice(off), ...z.slice(0, off)];
+};
+
 export const buildEpicycles = (pts: Pt[], opts: { N: number; K: number; scale: number; cx: number; cy: number; startFrac: number; minAmp: number; trailSteps: number }): Epicycles => {
   const { N, K, scale, cx, cy, startFrac, minAmp, trailSteps } = opts;
-  let z = resample(pts, N);
-  const off = Math.floor(startFrac * N) % N;                       // where the drawing starts
-  z = [...z.slice(off), ...z.slice(0, off)].map(([x, y]) => [cx + (x - 100) * scale, cy + (y - 100) * scale] as Pt);
+  const z = prepare(pts, N, startFrac).map(([x, y]) => [cx + (x - 100) * scale, cy + (y - 100) * scale] as Pt);
   const terms: Term[] = [];
   for (let k = -K; k <= K; k++) {
     let re = 0, im = 0;
@@ -48,11 +52,12 @@ export const buildEpicycles = (pts: Pt[], opts: { N: number; K: number; scale: n
 };
 
 /** Joint positions of the chain at angle th (first = centre, last = pen tip). */
-export const joints = (terms: Term[], th: number): Pt[] => {
+export const joints = (terms: Term[], th: number, weight?: (i: number) => number): Pt[] => {
   let x = 0, y = 0; const out: Pt[] = [];
-  for (const t of terms) {
+  for (let i = 0; i < terms.length; i++) {
+    const t = terms[i], w = weight ? weight(i) : 1; if (w <= 0) break;
     const c = Math.cos(t.k * th), s = Math.sin(t.k * th);
-    x += t.re * c - t.im * s; y += t.re * s + t.im * c; out.push([x, y]);
+    x += w * (t.re * c - t.im * s); y += w * (t.re * s + t.im * c); out.push([x, y]);
   }
   return out;
 };
