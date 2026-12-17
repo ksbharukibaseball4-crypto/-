@@ -10,6 +10,7 @@ import { defaultGuessParams } from '../src/formats/guess/params';
 import { guessKey, guessNotes } from '../src/formats/guess/sound';
 import { DRUM_KEY, drumNotes } from '../src/formats/drum/sound';
 import { LOTTO_KEY, lottoNotes } from '../src/formats/lotto/sound';
+import { PRIMES_KEY, primesNotes } from '../src/formats/primes/sound';
 import { SAMEDROP_KEY, samedropNotes } from '../src/formats/samedrop/sound';
 import { PGALTON_KEY, pgaltonNotes } from '../src/formats/pgalton/sound';
 import { PATHS_KEY, pathsNotes } from '../src/formats/paths/sound';
@@ -44,6 +45,8 @@ const seed = Number(seedS);
 let notes, key, file, dur;
 if (fmt === 'galton') {
   notes = galtonNotes(); key = GALTON_KEY; file = 'galton.wav'; dur = GALTON_DUR;
+} else if (fmt === 'primes') {
+  notes = primesNotes(); key = PRIMES_KEY; file = 'primes.wav'; dur = 20;
 } else if (fmt === 'lotto') {
   notes = lottoNotes(); key = LOTTO_KEY; file = 'lotto.wav'; dur = 20;
 } else if (fmt === 'drum') {
@@ -82,6 +85,6 @@ if (fmt === 'galton') {
   const p = defaultGuessParams(seed, 30, answer); notes = guessNotes(p); key = guessKey(p); file = `guess_${seed}_${p.answer}.wav`; dur = p.duration;
 }
 const off = notes.filter((n) => !inScale(key, n.f));
-const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' || fmt === 'metro' || fmt === 'jar' || fmt === 'sand' || fmt === 'corners' || fmt === 'frost' || fmt === 'paths' || fmt === 'pgalton' || fmt === 'samedrop' || fmt === 'drum' || fmt === 'lotto' ? { maxVoices: 20 } : {});
+const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' || fmt === 'metro' || fmt === 'jar' || fmt === 'sand' || fmt === 'corners' || fmt === 'frost' || fmt === 'paths' || fmt === 'pgalton' || fmt === 'samedrop' || fmt === 'drum' || fmt === 'lotto' || fmt === 'primes' ? { maxVoices: 20 } : {});
 writeFileSync(`public/audio/${file}`, wavBytes(L, R));
 console.log(`${file}: key ${key}, ${notes.length} notes, ${off.length} off-scale`);
