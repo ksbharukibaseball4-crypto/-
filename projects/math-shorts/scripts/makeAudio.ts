@@ -8,13 +8,17 @@ import { simulate } from '../src/formats/race/simulate';
 import { raceKey, raceNotes } from '../src/formats/race/sound';
 import { defaultGuessParams } from '../src/formats/guess/params';
 import { guessKey, guessNotes } from '../src/formats/guess/sound';
+import { PEND_KEY, pendulumNotes } from '../src/formats/pendulum/sound';
+import { DUR as PEND_DUR } from '../src/formats/pendulum/wave';
 import { QUIZ_KEY, quizNotes } from '../src/formats/quiz/sound';
 import { TOTAL as QUIZ_TOTAL } from '../src/formats/quiz/timeline';
 
 const [fmt, seedS, answer] = process.argv.slice(2);
 const seed = Number(seedS);
 let notes, key, file, dur;
-if (fmt === 'quiz') {
+if (fmt === 'pendulum') {
+  notes = pendulumNotes(); key = PEND_KEY; file = 'pendulum.wav'; dur = PEND_DUR;
+} else if (fmt === 'quiz') {
   notes = quizNotes(); key = QUIZ_KEY; file = 'quiz.wav'; dur = QUIZ_TOTAL;
 } else if (fmt === 'race') {
   const p = defaultRaceParams(seed, 30); notes = raceNotes(p, simulate(p)); key = raceKey(p); file = `race_${seed}.wav`; dur = p.duration;
@@ -22,6 +26,6 @@ if (fmt === 'quiz') {
   const p = defaultGuessParams(seed, 30, answer); notes = guessNotes(p); key = guessKey(p); file = `guess_${seed}_${p.answer}.wav`; dur = p.duration;
 }
 const off = notes.filter((n) => !inScale(key, n.f));
-const { L, R } = render(notes, dur);
+const { L, R } = render(notes, dur, fmt === 'pendulum' ? { maxVoices: 20 } : {});
 writeFileSync(`public/audio/${file}`, wavBytes(L, R));
 console.log(`${file}: key ${key}, ${notes.length} notes, ${off.length} off-scale`);

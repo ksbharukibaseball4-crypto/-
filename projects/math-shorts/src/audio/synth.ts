@@ -17,7 +17,7 @@ const VOICES: Record<Inst, { partials: Partial[]; attack: number; len: number }>
 export const MAX_VOICES = 8;
 
 /** Render notes to a stereo float buffer of `seconds` length. */
-export const render = (notesIn: Note[], seconds: number, opts: { wet?: number; fadeOut?: number } = {}) => {
+export const render = (notesIn: Note[], seconds: number, opts: { wet?: number; fadeOut?: number; maxVoices?: number } = {}) => {
   const n = Math.round(seconds * SR);
   const L = new Float32Array(n), R = new Float32Array(n);
   const notes = [...notesIn].sort((a, b) => a.t - b.t);
@@ -26,7 +26,7 @@ export const render = (notesIn: Note[], seconds: number, opts: { wet?: number; f
   const active: number[] = [];
   notes.forEach((nt, i) => {
     for (let j = active.length - 1; j >= 0; j--) { const a = notes[active[j]]; if (a.t + (a.dur ?? VOICES[a.inst].len) <= nt.t || kill[active[j]] <= nt.t) active.splice(j, 1); }
-    if (active.length >= MAX_VOICES) { kill[active[0]] = nt.t; active.shift(); }
+    if (active.length >= (opts.maxVoices ?? MAX_VOICES)) { kill[active[0]] = nt.t; active.shift(); }
     active.push(i);
   });
   notes.forEach((nt, i) => {
