@@ -8,6 +8,8 @@ import { simulate } from '../src/formats/race/simulate';
 import { raceKey, raceNotes } from '../src/formats/race/sound';
 import { defaultGuessParams } from '../src/formats/guess/params';
 import { guessKey, guessNotes } from '../src/formats/guess/sound';
+import { THREE_KEY, threeNotes } from '../src/formats/three/sound';
+import { DUR as THREE_DUR } from '../src/formats/three/orbit';
 import { GALTON_KEY, galtonNotes } from '../src/formats/galton/sound';
 import { DUR as GALTON_DUR } from '../src/formats/galton/board';
 import { TAUTO_KEY, tautoNotes } from '../src/formats/tauto/sound';
@@ -26,6 +28,8 @@ const seed = Number(seedS);
 let notes, key, file, dur;
 if (fmt === 'galton') {
   notes = galtonNotes(); key = GALTON_KEY; file = 'galton.wav'; dur = GALTON_DUR;
+} else if (fmt === 'three') {
+  notes = threeNotes(); key = THREE_KEY; file = 'three.wav'; dur = THREE_DUR;
 } else if (fmt === 'tauto') {
   notes = tautoNotes(); key = TAUTO_KEY; file = 'tauto.wav'; dur = TAUTO_DUR;
 } else if (fmt === 'venus') {
@@ -42,6 +46,6 @@ if (fmt === 'galton') {
   const p = defaultGuessParams(seed, 30, answer); notes = guessNotes(p); key = guessKey(p); file = `guess_${seed}_${p.answer}.wav`; dur = p.duration;
 }
 const off = notes.filter((n) => !inScale(key, n.f));
-const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' ? { maxVoices: 20 } : {});
+const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' ? { maxVoices: 20 } : {});
 writeFileSync(`public/audio/${file}`, wavBytes(L, R));
 console.log(`${file}: key ${key}, ${notes.length} notes, ${off.length} off-scale`);
