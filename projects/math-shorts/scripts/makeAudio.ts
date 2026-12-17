@@ -1,5 +1,5 @@
 // Writes the sound track for a video as one WAV in public/audio/ (used by <Audio> in the composition).
-// usage: npx tsx scripts/makeAudio.ts race <seed> | guess <seed> [answer]
+// usage: npx tsx scripts/makeAudio.ts race <seed> | guess <seed> [answer] | quiz
 import { writeFileSync } from 'node:fs';
 import { render, wavBytes } from '../src/audio/synth';
 import { inScale } from '../src/audio/music';
@@ -8,11 +8,15 @@ import { simulate } from '../src/formats/race/simulate';
 import { raceKey, raceNotes } from '../src/formats/race/sound';
 import { defaultGuessParams } from '../src/formats/guess/params';
 import { guessKey, guessNotes } from '../src/formats/guess/sound';
+import { QUIZ_KEY, quizNotes } from '../src/formats/quiz/sound';
+import { TOTAL as QUIZ_TOTAL } from '../src/formats/quiz/timeline';
 
 const [fmt, seedS, answer] = process.argv.slice(2);
 const seed = Number(seedS);
 let notes, key, file, dur;
-if (fmt === 'race') {
+if (fmt === 'quiz') {
+  notes = quizNotes(); key = QUIZ_KEY; file = 'quiz.wav'; dur = QUIZ_TOTAL;
+} else if (fmt === 'race') {
   const p = defaultRaceParams(seed, 30); notes = raceNotes(p, simulate(p)); key = raceKey(p); file = `race_${seed}.wav`; dur = p.duration;
 } else {
   const p = defaultGuessParams(seed, 30, answer); notes = guessNotes(p); key = guessKey(p); file = `guess_${seed}_${p.answer}.wav`; dur = p.duration;
