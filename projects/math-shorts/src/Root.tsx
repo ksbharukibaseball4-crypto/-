@@ -3,6 +3,12 @@ import { Composition } from 'remotion';
 import { Race } from './formats/race/Race';
 import { defaultRaceParams } from './formats/race/params';
 import { FPS } from './formats/race/simulate';
+import { Galton } from './formats/galton/Galton';
+import { DUR as GALTON_DUR } from './formats/galton/board';
+import { Tauto } from './formats/tauto/Tauto';
+import { DUR as TAUTO_DUR } from './formats/tauto/curve';
+import { Venus } from './formats/venus/Venus';
+import { DUR as VENUS_DUR } from './formats/venus/orbit';
 import { Chaos } from './formats/chaos/Chaos';
 import { DUR as CHAOS_DUR } from './formats/chaos/sim';
 import { Pendulum } from './formats/pendulum/Pendulum';
@@ -16,6 +22,12 @@ import { SHAPES } from './formats/guess/shapes';
 const RACE_SEED = 625;   // first escape at 22.62 s (blue) (from `npm run find-seed`)
 const GUESS_SEED = 7, GUESS_ANSWER = 'cat';   // run `npm run audio` after changing these
 export const Root: React.FC = () => (<>
+  <Composition id="Galton" component={Galton} durationInFrames={GALTON_DUR * FPS} fps={FPS} width={1080} height={1920}
+    defaultProps={{ audio: 'audio/galton.wav' }} />
+  <Composition id="Tauto" component={Tauto} durationInFrames={TAUTO_DUR * FPS} fps={FPS} width={1080} height={1920}
+    defaultProps={{ audio: 'audio/tauto.wav' }} />
+  <Composition id="Venus" component={Venus} durationInFrames={VENUS_DUR * FPS} fps={FPS} width={1080} height={1920}
+    defaultProps={{ audio: 'audio/venus.wav' }} />
   <Composition id="Chaos" component={Chaos} durationInFrames={CHAOS_DUR * FPS} fps={FPS} width={1080} height={1920}
     defaultProps={{ audio: 'audio/chaos.wav' }} />
   <Composition id="Pendulum" component={Pendulum} durationInFrames={PEND_DUR * FPS} fps={FPS} width={1080} height={1920}

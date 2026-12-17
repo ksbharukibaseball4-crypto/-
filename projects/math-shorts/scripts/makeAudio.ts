@@ -8,6 +8,12 @@ import { simulate } from '../src/formats/race/simulate';
 import { raceKey, raceNotes } from '../src/formats/race/sound';
 import { defaultGuessParams } from '../src/formats/guess/params';
 import { guessKey, guessNotes } from '../src/formats/guess/sound';
+import { GALTON_KEY, galtonNotes } from '../src/formats/galton/sound';
+import { DUR as GALTON_DUR } from '../src/formats/galton/board';
+import { TAUTO_KEY, tautoNotes } from '../src/formats/tauto/sound';
+import { DUR as TAUTO_DUR } from '../src/formats/tauto/curve';
+import { VENUS_KEY, venusNotes } from '../src/formats/venus/sound';
+import { DUR as VENUS_DUR } from '../src/formats/venus/orbit';
 import { CHAOS_KEY, chaosNotes } from '../src/formats/chaos/sound';
 import { DUR as CHAOS_DUR } from '../src/formats/chaos/sim';
 import { PEND_KEY, pendulumNotes } from '../src/formats/pendulum/sound';
@@ -18,7 +24,13 @@ import { TOTAL as QUIZ_TOTAL } from '../src/formats/quiz/timeline';
 const [fmt, seedS, answer] = process.argv.slice(2);
 const seed = Number(seedS);
 let notes, key, file, dur;
-if (fmt === 'chaos') {
+if (fmt === 'galton') {
+  notes = galtonNotes(); key = GALTON_KEY; file = 'galton.wav'; dur = GALTON_DUR;
+} else if (fmt === 'tauto') {
+  notes = tautoNotes(); key = TAUTO_KEY; file = 'tauto.wav'; dur = TAUTO_DUR;
+} else if (fmt === 'venus') {
+  notes = venusNotes(); key = VENUS_KEY; file = 'venus.wav'; dur = VENUS_DUR;
+} else if (fmt === 'chaos') {
   notes = chaosNotes(); key = CHAOS_KEY; file = 'chaos.wav'; dur = CHAOS_DUR;
 } else if (fmt === 'pendulum') {
   notes = pendulumNotes(); key = PEND_KEY; file = 'pendulum.wav'; dur = PEND_DUR;
@@ -30,6 +42,6 @@ if (fmt === 'chaos') {
   const p = defaultGuessParams(seed, 30, answer); notes = guessNotes(p); key = guessKey(p); file = `guess_${seed}_${p.answer}.wav`; dur = p.duration;
 }
 const off = notes.filter((n) => !inScale(key, n.f));
-const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' ? { maxVoices: 20 } : {});
+const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' ? { maxVoices: 20 } : {});
 writeFileSync(`public/audio/${file}`, wavBytes(L, R));
 console.log(`${file}: key ${key}, ${notes.length} notes, ${off.length} off-scale`);
