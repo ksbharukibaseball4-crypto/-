@@ -17,6 +17,7 @@ import { TIMES_KEY, timesNotes } from '../src/formats/times/sound';
 import { GOLDEN_KEY, goldenNotes } from '../src/formats/golden/sound';
 import { PWAVE_KEY, pwaveNotes } from '../src/formats/pwave/sound';
 import { SILK_KEY, silkNotes } from '../src/formats/silk/sound';
+import { UMA_KEY, umaNotes } from '../src/formats/uma/sound';
 import { SAMEDROP_KEY, samedropNotes } from '../src/formats/samedrop/sound';
 import { PGALTON_KEY, pgaltonNotes } from '../src/formats/pgalton/sound';
 import { PATHS_KEY, pathsNotes } from '../src/formats/paths/sound';
@@ -53,6 +54,8 @@ if (fmt === 'galton') {
   notes = galtonNotes(); key = GALTON_KEY; file = 'galton.wav'; dur = GALTON_DUR;
 } else if (fmt === 'silk') {
   notes = silkNotes(); key = SILK_KEY; file = 'silk.wav'; dur = 20;
+} else if (fmt === 'uma') {
+  notes = umaNotes(); key = UMA_KEY; file = 'uma.wav'; dur = 20;
 } else if (fmt === 'heaven') {
   notes = silkNotes(); key = SILK_KEY; file = 'heaven.wav'; dur = 20;
 } else if (fmt === 'pwave') {
@@ -105,6 +108,6 @@ if (fmt === 'galton') {
   const p = defaultGuessParams(seed, 30, answer); notes = guessNotes(p); key = guessKey(p); file = `guess_${seed}_${p.answer}.wav`; dur = p.duration;
 }
 const off = notes.filter((n) => !inScale(key, n.f));
-const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' || fmt === 'metro' || fmt === 'jar' || fmt === 'sand' || fmt === 'corners' || fmt === 'frost' || fmt === 'paths' || fmt === 'pgalton' || fmt === 'samedrop' || fmt === 'drum' || fmt === 'lotto' || fmt === 'primes' || fmt === 'pachi' || fmt === 'croon' || fmt === 'times' || fmt === 'golden' || fmt === 'pwave' || fmt === 'silk' || fmt === 'heaven' ? { maxVoices: 20 } : {});
+const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' || fmt === 'metro' || fmt === 'jar' || fmt === 'sand' || fmt === 'corners' || fmt === 'frost' || fmt === 'paths' || fmt === 'pgalton' || fmt === 'samedrop' || fmt === 'drum' || fmt === 'lotto' || fmt === 'primes' || fmt === 'pachi' || fmt === 'croon' || fmt === 'times' || fmt === 'golden' || fmt === 'pwave' || fmt === 'silk' || fmt === 'heaven' || fmt === 'uma' ? { maxVoices: 20 } : {});
 writeFileSync(`public/audio/${file}`, wavBytes(L, R));
 console.log(`${file}: key ${key}, ${notes.length} notes, ${off.length} off-scale`);

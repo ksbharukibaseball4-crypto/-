@@ -25,6 +25,7 @@ import { Golden, DUR as GOLDEN_DUR } from './formats/golden/Golden';
 import { PWave, DUR as PWAVE_DUR } from './formats/pwave/PWave';
 import { Silk, DUR as SILK_DUR } from './formats/silk/Silk';
 import { Heaven, DUR as HEAVEN_DUR } from './formats/heaven/Heaven';
+import { Uma, DUR as UMA_DUR } from './formats/uma/Uma';
 import { DUR as PATHS_DUR } from './formats/paths/walk';
 import { DUR as FROST_DUR } from './formats/frost/timing';
 import { DUR as CORNERS_DUR } from './formats/corners/game';
@@ -70,6 +71,8 @@ export const Root: React.FC = () => (<>
     defaultProps={{ audio: 'audio/silk.wav' }} />
   <Composition id="Heaven" component={Heaven} durationInFrames={HEAVEN_DUR * FPS} fps={FPS} width={1080} height={1920}
     defaultProps={{ audio: 'audio/heaven.wav' }} />
+  <Composition id="Uma" component={Uma} durationInFrames={UMA_DUR * FPS} fps={FPS} width={1080} height={1920}
+    defaultProps={{ audio: 'audio/uma.wav' }} />
   <Composition id="SameDrop" component={SameDrop} durationInFrames={SAMEDROP_DUR * FPS} fps={FPS} width={1080} height={1920}
     defaultProps={{ audio: 'audio/samedrop.wav' }} />
   <Composition id="PGalton" component={PGalton} durationInFrames={PGALTON_DUR * FPS} fps={FPS} width={1080} height={1920}
