@@ -53,6 +53,8 @@ if (fmt === 'galton') {
   notes = galtonNotes(); key = GALTON_KEY; file = 'galton.wav'; dur = GALTON_DUR;
 } else if (fmt === 'silk') {
   notes = silkNotes(); key = SILK_KEY; file = 'silk.wav'; dur = 20;
+} else if (fmt === 'heaven') {
+  notes = silkNotes(); key = SILK_KEY; file = 'heaven.wav'; dur = 20;
 } else if (fmt === 'pwave') {
   notes = pwaveNotes(); key = PWAVE_KEY; file = 'pwave.wav'; dur = 20;
 } else if (fmt === 'golden') {
@@ -103,6 +105,6 @@ if (fmt === 'galton') {
   const p = defaultGuessParams(seed, 30, answer); notes = guessNotes(p); key = guessKey(p); file = `guess_${seed}_${p.answer}.wav`; dur = p.duration;
 }
 const off = notes.filter((n) => !inScale(key, n.f));
-const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' || fmt === 'metro' || fmt === 'jar' || fmt === 'sand' || fmt === 'corners' || fmt === 'frost' || fmt === 'paths' || fmt === 'pgalton' || fmt === 'samedrop' || fmt === 'drum' || fmt === 'lotto' || fmt === 'primes' || fmt === 'pachi' || fmt === 'croon' || fmt === 'times' || fmt === 'golden' || fmt === 'pwave' || fmt === 'silk' ? { maxVoices: 20 } : {});
+const { L, R } = render(notes, dur, fmt === 'pendulum' || fmt === 'chaos' || fmt === 'tauto' || fmt === 'galton' || fmt === 'three' || fmt === 'metro' || fmt === 'jar' || fmt === 'sand' || fmt === 'corners' || fmt === 'frost' || fmt === 'paths' || fmt === 'pgalton' || fmt === 'samedrop' || fmt === 'drum' || fmt === 'lotto' || fmt === 'primes' || fmt === 'pachi' || fmt === 'croon' || fmt === 'times' || fmt === 'golden' || fmt === 'pwave' || fmt === 'silk' || fmt === 'heaven' ? { maxVoices: 20 } : {});
 writeFileSync(`public/audio/${file}`, wavBytes(L, R));
 console.log(`${file}: key ${key}, ${notes.length} notes, ${off.length} off-scale`);
