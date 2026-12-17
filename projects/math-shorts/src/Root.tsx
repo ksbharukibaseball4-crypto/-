@@ -7,6 +7,8 @@ import { Galton } from './formats/galton/Galton';
 import { DUR as GALTON_DUR } from './formats/galton/board';
 import { Tauto } from './formats/tauto/Tauto';
 import { Three } from './formats/three/Three';
+import { Metro } from './formats/metro/Metro';
+import { DUR as METRO_DUR } from './formats/metro/sim';
 import { DUR as THREE_DUR } from './formats/three/orbit';
 import { DUR as TAUTO_DUR } from './formats/tauto/curve';
 import { Venus } from './formats/venus/Venus';
@@ -26,6 +28,8 @@ const GUESS_SEED = 7, GUESS_ANSWER = 'cat';   // run `npm run audio` after chang
 export const Root: React.FC = () => (<>
   <Composition id="Galton" component={Galton} durationInFrames={GALTON_DUR * FPS} fps={FPS} width={1080} height={1920}
     defaultProps={{ audio: 'audio/galton.wav' }} />
+  <Composition id="Metro" component={Metro} durationInFrames={METRO_DUR * FPS} fps={FPS} width={1080} height={1920}
+    defaultProps={{ audio: 'audio/metro.wav' }} />
   <Composition id="Three" component={Three} durationInFrames={THREE_DUR * FPS} fps={FPS} width={1080} height={1920}
     defaultProps={{ audio: 'audio/three.wav' }} />
   <Composition id="Tauto" component={Tauto} durationInFrames={TAUTO_DUR * FPS} fps={FPS} width={1080} height={1920}
