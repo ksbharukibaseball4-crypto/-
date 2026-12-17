@@ -1,0 +1,21 @@
+{
+  "name": "math-shorts",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "find-seed": "tsx scripts/findSeed.ts",
+    "render:race": "remotion render Race out/race.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.546",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.546"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "19.2.2",
+    "tsx": "4.19.2",
+    "typescript": "5.9.3"
+  }
+}
