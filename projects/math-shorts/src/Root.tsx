@@ -23,6 +23,7 @@ import { Croon, DUR as CROON_DUR } from './formats/croon/Croon';
 import { Times, DUR as TIMES_DUR } from './formats/times/Times';
 import { Golden, DUR as GOLDEN_DUR } from './formats/golden/Golden';
 import { PWave, DUR as PWAVE_DUR } from './formats/pwave/PWave';
+import { Silk, DUR as SILK_DUR } from './formats/silk/Silk';
 import { DUR as PATHS_DUR } from './formats/paths/walk';
 import { DUR as FROST_DUR } from './formats/frost/timing';
 import { DUR as CORNERS_DUR } from './formats/corners/game';
@@ -64,6 +65,8 @@ export const Root: React.FC = () => (<>
     defaultProps={{ audio: 'audio/golden.wav' }} />
   <Composition id="PWave" component={PWave} durationInFrames={PWAVE_DUR * FPS} fps={FPS} width={1080} height={1920}
     defaultProps={{ audio: 'audio/pwave.wav' }} />
+  <Composition id="Silk" component={Silk} durationInFrames={SILK_DUR * FPS} fps={FPS} width={1080} height={1920}
+    defaultProps={{ audio: 'audio/silk.wav' }} />
   <Composition id="SameDrop" component={SameDrop} durationInFrames={SAMEDROP_DUR * FPS} fps={FPS} width={1080} height={1920}
     defaultProps={{ audio: 'audio/samedrop.wav' }} />
   <Composition id="PGalton" component={PGalton} durationInFrames={PGALTON_DUR * FPS} fps={FPS} width={1080} height={1920}
