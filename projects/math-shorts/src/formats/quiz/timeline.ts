@@ -4,7 +4,7 @@ export const FPS = 60;
 export const INTRO = 4, END = 6;
 export type Block = { start: number; dur: number };
 // each question: 0-2 s question, 2-5 s "Pause & guess 3-2-1", 5 s experiment starts, answer when it is decided
-export const Q_DUR = [13, 13, 12];
+export const Q_DUR = [13, 11, 11];
 export const BLOCKS: Block[] = (() => { let t = INTRO; return Q_DUR.map((d) => { const b = { start: t, dur: d }; t += d; return b; }); })();
 export const END_START = INTRO + Q_DUR.reduce((a, b) => a + b, 0);
 export const TOTAL = END_START + END;
@@ -27,9 +27,9 @@ const steep = (): Pt[] => {
   const drop = Array.from({ length: 201 }, (_, i) => { const u = (i / 200) * Math.PI / 2; return [Q1S[0] + 70 * Math.sin(u) ** 2, Q1S[1] + (Q1E[1] - Q1S[1]) * Math.sin(u)] as Pt; });
   return [...drop, ...line([Q1S[0] + 70, Q1E[1]], Q1E, 150).slice(1)];
 };
-// on-screen order: A straight, B cycloid (fastest), C steep drop then flat
-export const Q1_PATHS: Pt[][] = [line(Q1S, Q1E), cycloid(), steep()];
-export const Q1_ANSWER = 1;
+// on-screen order: A cycloid (fastest), B straight, C steep drop then flat
+export const Q1_PATHS: Pt[][] = [cycloid(), line(Q1S, Q1E), steep()];
+export const Q1_ANSWER = 0;
 type Track = { pts: Pt[]; t: number[] };
 const timeTrack = (pts: Pt[], g: number): Track => {
   const t = [0]; const v0 = 30;
@@ -43,7 +43,7 @@ const timeTrack = (pts: Pt[], g: number): Track => {
 // slow motion: pick g so the winner takes 3.6 s
 const g1 = (() => {
   let lo = 1, hi = 1e6;
-  for (let i = 0; i < 60; i++) { const m = Math.sqrt(lo * hi); if (timeTrack(Q1_PATHS[1], m).t.at(-1)! > 3.6) lo = m; else hi = m; }
+  for (let i = 0; i < 60; i++) { const m = Math.sqrt(lo * hi); if (timeTrack(Q1_PATHS[0], m).t.at(-1)! > 3.6) lo = m; else hi = m; }
   return lo;
 })();
 export const Q1_TRACKS = Q1_PATHS.map((p) => timeTrack(p, g1));
@@ -57,42 +57,71 @@ export const trackPos = (k: Track, t: number): Pt => {
   return [k.pts[lo][0] + (k.pts[hi][0] - k.pts[lo][0]) * u, k.pts[lo][1] + (k.pts[hi][1] - k.pts[lo][1]) * u];
 };
 
-// ---------- Q2: which rolls down first? (moment of inertia) ----------
-// a = g sin(theta) / (1 + I / m r^2): solid ball 5/7, solid disc 2/3, hollow ring 1/2
-export const Q2_KINDS = ['disc', 'ring', 'ball'] as const;     // A, B, C
-export const Q2_NAMES = ['solid disc', 'hollow ring', 'solid ball'];
-export const Q2_FACTOR = [2 / 3, 1 / 2, 5 / 7];
-export const Q2_ANSWER = 2;
-export const Q2_R = 40;
-export const Q2_LANE = (i: number) => { const y0 = 665 + i * 195; return { a: [140, y0] as Pt, b: [890, y0 + 185] as Pt }; };
-export const Q2_FINISH_X = 850;
-const laneLen = (() => { const { a, b } = Q2_LANE(0); return Math.hypot(b[0] - a[0], b[1] - a[1]); })();
-export const Q2_S0 = 70;
-export const Q2_SEND = ((Q2_FINISH_X - Q2_LANE(0).a[0]) / (Q2_LANE(0).b[0] - Q2_LANE(0).a[0])) * laneLen;
-const g2 = (2 * (Q2_SEND - Q2_S0)) / (Q2_FACTOR[2] * 3.8 * 3.8);   // the ball takes 3.8 s
-export const q2s = (i: number, t: number) => Math.min(Q2_SEND, Q2_S0 + 0.5 * g2 * Q2_FACTOR[i] * Math.max(0, t) ** 2);
-export const Q2_FINISH = Q2_FACTOR.map((f) => Math.sqrt((2 * (Q2_SEND - Q2_S0)) / (g2 * f)));
-export const q2Pos = (i: number, s: number) => {
-  const { a, b } = Q2_LANE(i); const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;
-  return { x: a[0] + ux * s + uy * Q2_R, y: a[1] + uy * s - ux * Q2_R, rot: s / Q2_R };
-};
+// ---------- Q2: which hole shoots farthest? (Torricelli) ----------
+// Bottle on the ground, water column H. Jet speed v = sqrt(2 g d) (d = depth below the surface),
+// fall time sqrt(2 h / g) (h = hole height): range = 2 sqrt(d h), largest for the middle hole.
+export const Q2_GROUND = 1166, Q2_WALL_X = 330, Q2_BX = 120, Q2_H = 560;
+export const Q2_SURF = Q2_GROUND - Q2_H;
+export const Q2_HOLES = [0.75, 0.5, 0.25].map((f) => Q2_H * f);        // heights above the ground: A top, B middle, C bottom
+export const Q2_G = 1500;
+export const Q2_ANSWER = 1;
+export const q2Jet = (i: number) => { const h = Q2_HOLES[i], d = Q2_H - h, v = Math.sqrt(2 * Q2_G * d), tl = Math.sqrt((2 * h) / Q2_G); return { h, v, tl, range: v * tl, y0: Q2_GROUND - h }; };
+/** Point on jet i, `a` seconds after the water left the hole. */
+export const q2JetPt = (i: number, a: number): Pt => { const j = q2Jet(i), u = Math.min(a, j.tl); return [Q2_WALL_X + j.v * u, j.y0 + 0.5 * Q2_G * u * u]; };
+export const Q2_OPEN = GO;
+export const Q2_LAND = [0, 1, 2].map((i) => Q2_OPEN + q2Jet(i).tl);
 
-// ---------- Q3: cut the string, where does it fly? (circular motion, seen from above) ----------
-export const Q3P: Pt = [430, 800], Q3R = 210, Q3_OMEGA = (2 * Math.PI) / 1.5;
-export const Q3_CUT = 5.6;                      // local time of the cut: the ball is at the bottom, moving right
-export const Q3_ANSWER = 0;
-export const q3Ball = (t: number): Pt => {
-  if (t < Q3_CUT) { const a = Math.PI / 2 + Q3_OMEGA * (Q3_CUT - t); return [Q3P[0] + Q3R * Math.cos(a), Q3P[1] + Q3R * Math.sin(a)]; }
-  return [Q3P[0] + Q3_OMEGA * Q3R * (t - Q3_CUT), Q3P[1] + Q3R];
-};
-export const Q3_DECIDE = Q3_CUT + 0.55;
+// ---------- Q3: which tower falls? (centre of mass) ----------
+export const Q3_GROUND = 1180, BW = 168, BH = 78;
+export const Q3_TOWERS = [
+  { cx: 165, offs: [0, 45, 78, 95] },     // A: looks shaky, but every upper stack's centre is over its support
+  { cx: 460, offs: [0, -50, 34, -22] },   // B: stable
+  { cx: 700, offs: [-45, -11, -22, 78] },    // C: the top block's centre is 16 px past the edge below -> it tips
+];
+export const Q3_ANSWER = 2;
+export const Q3_TIP = GO + 0.2;
+export type BlockState = { x: number; y: number; th: number };
+/** Motion of the top block of tower C: pivots on the edge, then flies, then lands flat. One state per frame from Q3_TIP. */
+export const Q3_FALL: BlockState[] = (() => {
+  const T = Q3_TOWERS[2], g = 2600, dt = 1 / 240;
+  const top = T.offs[3], sup = T.offs[2];
+  const px = T.cx + sup + BW / 2, py = Q3_GROUND - 3 * BH;           // pivot: top-right corner of the support block
+  let rx = T.cx + top - px, ry = -BH / 2;                             // centre relative to pivot (at rest)
+  const r0x = rx, r0y = ry;
+  const k2 = (BW * BW + BH * BH) / 12 + rx * rx + ry * ry;
+  let th = 0, w = 0, mode = 0, x = 0, y = 0, vx = 0, vy = 0, settle = 0, landX = 0, landY = 0, landTh = 0;
+  const out: BlockState[] = [];
+  for (let s = 0; s < 240 * 4; s++) {
+    if (mode === 0) {
+      const c = Math.cos(th), sn = Math.sin(th);
+      rx = r0x * c - r0y * sn; ry = r0x * sn + r0y * c;
+      w += (g * rx / k2) * dt; th += w * dt;
+      x = px + rx; y = py + ry;
+      if (th > 0.75) { mode = 1; vx = -w * ry; vy = w * rx; }
+    } else if (mode === 1) {
+      vy += g * dt; x += vx * dt; y += vy * dt; th += w * dt;
+      // lowest corner
+      let low = -1e9;
+      for (const [cx, cy] of [[-BW / 2, -BH / 2], [BW / 2, -BH / 2], [BW / 2, BH / 2], [-BW / 2, BH / 2]]) low = Math.max(low, y + cx * Math.sin(th) + cy * Math.cos(th));
+      if (low >= Q3_GROUND) { mode = 2; landX = x; landY = y; landTh = th; }
+    } else {
+      settle = Math.min(1, settle + dt / 0.18);
+      const tgt = Math.round(landTh / Math.PI) * Math.PI;              // settle lying flat
+      const flatH = BH;
+      const e = 1 - (1 - settle) ** 3;
+      th = landTh + (tgt - landTh) * e; x = landX + 12 * e; y = landY + (Q3_GROUND - flatH / 2 - landY) * e;
+    }
+    if (s % 4 === 0) out.push({ x, y, th });
+  }
+  return out;
+})();
+export const Q3_LANDED = Q3_TIP + (() => { let i = 0; const a = Q3_FALL; while (i < a.length - 1 && !(a[i].y === a[i + 1].y && a[i].th === a[i + 1].th)) i++; return i / FPS; })();
 
 /** Local time at which each question's answer is revealed. */
-export const REVEAL = [GO + Q1_FINISH[Q1_ANSWER] + 0.15, GO + Q2_FINISH[Q2_ANSWER] + 0.15, Q3_DECIDE];
+export const REVEAL = [GO + Q1_FINISH[Q1_ANSWER] + 0.15, Math.max(...Q2_LAND) + 0.35, Q3_LANDED + 0.1];
 export const ANSWERS = [Q1_ANSWER, Q2_ANSWER, Q3_ANSWER];
-export const QUESTIONS = ['Which ball wins?', 'Which rolls down first?', 'Cut it. Where does it fly?'];
-export const ANSWER_TEXT = ['B wins!', 'C wins!', 'A!'];
-export const NOTE = ['', 'Same mass, same size', 'Seen from above'];
-export const REASON = ['Curve = faster start', 'Mass near center = faster', 'It keeps going straight'];
+export const QUESTIONS = ['Which ball wins?', 'Which shoots farthest?', 'Which one falls?'];
+export const ANSWER_TEXT = ['A wins!', 'B wins!', 'C falls!'];
+export const NOTE = ['', 'Pull the plugs', 'Same blocks'];
+export const REASON = ['Curve = faster start', 'Best speed × fall time', 'Its center is past the edge'];
 export const IQ_ROWS: [string, string, string][] = [['1 right', 'IQ 80', '#8A8A99'], ['2 right', 'IQ 100', '#2EC4FF'], ['3 right', 'IQ 120', '#FFD23F']];

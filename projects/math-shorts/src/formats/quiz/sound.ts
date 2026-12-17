@@ -22,8 +22,8 @@ export const quizNotes = (): Note[] => {
     // "Pause & guess 3 2 1" ticks and a "go" note
     [0, 1, 2].forEach((i) => n.push({ t: s + T.ASK + i, f: pentaFreq(k, 5, 4 - i), vel: 0.28, pan: 0, inst: 'marimba' }));
     n.push({ t: s + T.GO, f: pentaFreq(k, 5, 5), vel: 0.3, pan: 0, inst: 'bell' });
-    if (q === 0 || q === 1) {
-      const fin = q === 0 ? T.Q1_FINISH : T.Q2_FINISH;
+    if (q === 0) {
+      const fin = T.Q1_FINISH;
       const order = [...fin.keys()].sort((a, c) => fin[a] - fin[c]);
       fin.forEach((ft, i) => {
         // each racer: a note at 1/4, 1/2, 3/4 of its run (rising), then one at the finish
@@ -31,11 +31,16 @@ export const quizNotes = (): Note[] => {
         const place = order.indexOf(i);
         if (place > 0) n.push({ t: s + T.GO + ft, f: pentaFreq(k, 4, 4 - place), vel: 0.2, pan: 0.4, inst: VOICE[i] });
       });
+    } else if (q === 1) {
+      // plugs pop, each jet lands with a pluck, then soft drips while the water runs
+      [0, 1, 2].forEach((i) => n.push({ t: s + T.Q2_OPEN + 0.02 * i, f: pentaFreq(k, 6, i), vel: 0.16, pan: -0.2, inst: 'pop' }));
+      T.Q2_LAND.forEach((lt, i) => n.push({ t: s + lt, f: pentaFreq(k, 4, [2, 4, 1][i]), vel: 0.24, pan: 0.4, inst: 'pluck' }));
+      for (let t = T.Q2_OPEN + 0.9, j = 0; t < T.Q_DUR[1] - 0.6; t += 0.33, j++) n.push({ t: s + t, f: pentaFreq(k, 5, [0, 2, 4, 2, 3, 1][j % 6]), vel: 0.06, pan: 0.45, inst: 'pluck' });
     } else {
-      // circling: a soft pluck every time the ball passes the scissors
-      for (let t = T.Q3_CUT - (2 * Math.PI / T.Q3_OMEGA) * 3; t < T.Q3_CUT; t += 2 * Math.PI / T.Q3_OMEGA) if (t > 0.2) n.push({ t: s + t, f: pentaFreq(k, 4, 1), vel: 0.12, pan: -0.2, inst: 'pluck' });
-      n.push({ t: s + T.Q3_CUT, f: pentaFreq(k, 6, 0), vel: 0.18, pan: -0.2, inst: 'pop' });
-      [0, 1, 2].forEach((i) => n.push({ t: s + T.Q3_CUT + 0.06 * i, f: pentaFreq(k, 5, 2 + i), vel: 0.12, pan: 0.2 + 0.2 * i, inst: 'bell', dur: 1.4 }));
+      // a thump on the table, then the block lands
+      n.push({ t: s + T.GO, f: pentaFreq(k, 2, 0), vel: 0.4, pan: 0, inst: 'bell' });
+      n.push({ t: s + T.Q3_LANDED - 0.18, f: pentaFreq(k, 3, 0), vel: 0.4, pan: 0.3, inst: 'marimba' });
+      n.push({ t: s + T.Q3_LANDED - 0.18, f: pentaFreq(k, 5, 0), vel: 0.18, pan: 0.3, inst: 'pop' });
     }
     chord(n, s + T.REVEAL[q], 0.42);   // answer revealed
   });

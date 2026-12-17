@@ -62,8 +62,8 @@ const End: React.FC<{ lt: number }> = ({ lt }) => (
 const Q1Scene: React.FC<{ lt: number; rev: boolean }> = ({ lt, rev }) => {
   const rt = lt - T.GO;
   const E = T.Q1E, S = T.Q1S;
-  const lblPos: P[] = [[560, 850], [T.Q1_PATHS[1][170][0] + 12, T.Q1_PATHS[1][170][1] + 70], [175, 1075]];
-  const bottom = Math.max(...T.Q1_PATHS[1].map((p) => p[1]));
+  const lblPos: P[] = [[T.Q1_PATHS[0][170][0] + 12, T.Q1_PATHS[0][170][1] + 70], [560, 850], [175, 1075]];
+  const bottom = Math.max(...T.Q1_PATHS[0].map((p) => p[1]));
   return <svg width={W} height={1920} style={{ position: 'absolute', left: 0, top: 0 }}>
     {T.Q1_PATHS.map((pts, i) => <path key={i} d={path(pts)} fill="none" stroke={T.CHIP[i]} strokeWidth={8} strokeLinecap="round" opacity={rev && i !== T.Q1_ANSWER ? 0.25 : 0.9} />)}
     <line x1={E[0] + 30} y1={E[1] - 120} x2={E[0] + 30} y2={bottom + 40} stroke="#fff" strokeWidth={6} strokeDasharray="14 10" />
@@ -82,72 +82,67 @@ const Q1Scene: React.FC<{ lt: number; rev: boolean }> = ({ lt, rev }) => {
       </g>;
     })}
     {rev && <g transform={`translate(${E[0] - 90},${E[1] - 62}) scale(${easeOutBack((lt - T.REVEAL[0]) / 0.4)})`}>
-      <rect x={-56} y={-34} width={112} height={60} rx={14} fill={T.CHIP[1]} /><text x={0} y={12} fontFamily={FONT} fontWeight={900} fontSize={40} textAnchor="middle" fill={BG}>1st</text></g>}
+      <rect x={-56} y={-34} width={112} height={60} rx={14} fill={T.CHIP[T.Q1_ANSWER]} /><text x={0} y={12} fontFamily={FONT} fontWeight={900} fontSize={40} textAnchor="middle" fill={BG}>1st</text></g>}
   </svg>;
 };
 
-const Q2Object: React.FC<{ kind: string; x: number; y: number; rot: number; c: string }> = ({ kind, x, y, rot, c }) => {
-  const r = T.Q2_R, mx = x + Math.sin(rot) * (r - 10), my = y - Math.cos(rot) * (r - 10);
-  if (kind === 'ring') return <g><circle cx={x} cy={y} r={r - 8} fill="none" stroke={c} strokeWidth={16} /><circle cx={x + Math.sin(rot) * (r - 8)} cy={y - Math.cos(rot) * (r - 8)} r={6} fill="#fff" /></g>;
-  if (kind === 'disc') return <g><circle cx={x} cy={y} r={r} fill={c} /><circle cx={x} cy={y} r={r * 0.55} fill="none" stroke={BG} strokeWidth={5} /><line x1={x} y1={y} x2={mx} y2={my} stroke={BG} strokeWidth={6} strokeLinecap="round" /></g>;
-  return <g><circle cx={x} cy={y} r={r} fill={c} /><line x1={x} y1={y} x2={mx} y2={my} stroke={BG} strokeWidth={6} strokeLinecap="round" /></g>;
-};
+const WATER = '#7FD8FF';
 const Q2Scene: React.FC<{ lt: number; rev: boolean }> = ({ lt, rev }) => {
-  const rt = lt - T.GO;
-  const order = [...T.Q2_FINISH.keys()].sort((a, b) => T.Q2_FINISH[a] - T.Q2_FINISH[b]);
+  const a = lt - T.Q2_OPEN, open = a >= 0;
+  const top = T.Q2_SURF - 70, bx = T.Q2_BX, wx = T.Q2_WALL_X;
   return <svg width={W} height={1920} style={{ position: 'absolute', left: 0, top: 0 }}>
-    <line x1={T.Q2_FINISH_X} y1={590} x2={T.Q2_FINISH_X} y2={1250} stroke="#fff" strokeWidth={6} strokeDasharray="14 10" />
-    <Label x={T.Q2_FINISH_X} y={572} t="FINISH" c="#fff" />
-    {T.Q2_KINDS.map((kind, i) => {
-      const { a, b } = T.Q2_LANE(i);
-      const s = T.q2s(i, rt), p = T.q2Pos(i, s), fin = T.Q2_FINISH[i], done = rt >= fin;
-      const place = order.indexOf(i);
-      const dim = rev && i !== T.Q2_ANSWER ? 0.35 : 1;
+    <line x1={70} y1={T.Q2_GROUND} x2={1000} y2={T.Q2_GROUND} stroke="#fff" strokeWidth={6} />
+    <rect x={bx + 6} y={T.Q2_SURF} width={wx - bx - 12} height={T.Q2_GROUND - T.Q2_SURF - 6} rx={18} fill={T.CHIP[1]} opacity={0.3} />
+    <line x1={bx + 8} y1={T.Q2_SURF} x2={wx - 8} y2={T.Q2_SURF} stroke={WATER} strokeWidth={4} opacity={0.8} />
+    <rect x={bx} y={top} width={wx - bx} height={T.Q2_GROUND - top} rx={26} fill="none" stroke="#fff" strokeWidth={6} />
+    {[0, 1, 2].map((i) => {
+      const j = T.q2Jet(i), y0 = j.y0;
+      const landed = open && a >= j.tl, dim = rev && i !== T.Q2_ANSWER;
+      const pts: P[] = open ? Array.from({ length: 41 }, (_, k) => T.q2JetPt(i, (Math.min(a, j.tl) * k) / 40)) : [];
+      const lx = wx + j.range;
+      // plug: pops out at the opening
+      const pa = Math.max(0, a), plug: P = open ? [wx + 4 + 520 * pa, y0 - 260 * pa + 0.5 * 2400 * pa * pa] : [wx + 4, y0];
       return <g key={i}>
-        <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#fff" strokeWidth={6} opacity={0.75} />
-        <Tag x={a[0] + 10} y={a[1] - 112} t={T.LETTERS[i]} c={T.CHIP[i]} s={0.85} />
-        <Label x={a[0] + 58} y={a[1] - 98} t={T.Q2_NAMES[i]} c="#CFCFD8" anchor="start" />
-        <g opacity={dim}><Q2Object kind={kind} x={p.x} y={p.y} rot={p.rot} c={T.CHIP[i]} /></g>
-        {done && <g transform={`translate(${p.x + 6},${p.y - 82}) scale(${easeOutBack((rt - fin) / 0.35)})`}>
-          <rect x={-50} y={-30} width={100} height={54} rx={12} fill={place === 0 ? T.CHIP[i] : '#2A2A34'} />
-          <text x={0} y={10} fontFamily={FONT} fontWeight={900} fontSize={34} textAnchor="middle" fill={place === 0 ? BG : '#fff'}>{['1st', '2nd', '3rd'][place]}</text></g>}
+        {open && <>
+          <path d={path(pts)} fill="none" stroke={WATER} strokeWidth={30} strokeLinecap="round" opacity={dim ? 0.05 : 0.16} />
+          <path d={path(pts)} fill="none" stroke={WATER} strokeWidth={rev && !dim ? 14 : 11} strokeLinecap="round" opacity={dim ? 0.35 : 0.95} />
+          {Array.from({ length: 6 }, (_, k) => { const u = (((a * 1.6 + k / 6) % 1) * j.tl); return u < Math.min(a, j.tl) ? (() => { const q = T.q2JetPt(i, u); return <circle key={k} cx={q[0]} cy={q[1]} r={7} fill="#fff" opacity={dim ? 0.2 : 0.8} />; })() : null; })}
+        </>}
+        {landed && [0, 1, 2].map((k) => { const ph = ((a - j.tl) * 2.5 + k / 3) % 1; return <ellipse key={k} cx={lx} cy={T.Q2_GROUND} rx={10 + 46 * ph} ry={4 + 12 * ph} fill="none" stroke={WATER} strokeWidth={4} opacity={(1 - ph) * (dim ? 0.3 : 0.9)} />; })}
+        {landed && <g opacity={dim ? 0.4 : 1}><line x1={lx} y1={T.Q2_GROUND + 8} x2={lx} y2={T.Q2_GROUND + (i === 2 ? 110 : 40)} stroke={T.CHIP[i]} strokeWidth={4} />
+          <Tag x={lx + (i === 2 ? 0 : 0)} y={T.Q2_GROUND + (i === 2 ? 140 : 70)} t={T.LETTERS[i]} c={T.CHIP[i]} s={0.8} /></g>}
+        <circle cx={wx} cy={y0} r={10} fill={BG} stroke="#fff" strokeWidth={4} />
+        {(!open || pa < 0.6) && <rect x={plug[0]} y={plug[1] - 9} width={34} height={18} rx={6} fill="#C8A27A" transform={`rotate(${pa * 700} ${plug[0] + 17} ${plug[1]})`} opacity={open ? clamp(1 - pa / 0.6) : 1} />}
+        <Tag x={bx - 56} y={y0} t={T.LETTERS[i]} c={T.CHIP[i]} />
+        <line x1={bx - 26} y1={y0} x2={bx - 4} y2={y0} stroke={T.CHIP[i]} strokeWidth={4} />
       </g>;
     })}
   </svg>;
 };
 
 const Q3Scene: React.FC<{ lt: number; rev: boolean }> = ({ lt, rev }) => {
-  const P = T.Q3P, R = T.Q3R, cut = lt >= T.Q3_CUT, ct = lt - T.Q3_CUT;
-  const B: P = [P[0], P[1] + R];
-  const ball = T.q3Ball(lt);
-  const opts: P[][] = [[B, [B[0] + 470, B[1]]], [B, [B[0], B[1] + 175]],
-    Array.from({ length: 34 }, (_, i) => [P[0] + (R + i * 7) * Math.cos(Math.PI / 2 - i * 0.056), P[1] + (R + i * 7) * Math.sin(Math.PI / 2 - i * 0.056)] as P)];
-  const tagPos: P[] = [[opts[0][1][0] + 10, opts[0][1][1] - 52], [opts[1][1][0] - 62, opts[1][1][1] - 12], [opts[2].at(-1)![0] + 48, opts[2].at(-1)![1] - 20]];
-  const arr = Array.from({ length: 21 }, (_, i) => { const d = (-40 - i * 5) * Math.PI / 180; return [P[0] + (R + 46) * Math.cos(d), P[1] + (R + 46) * Math.sin(d)] as P; });
-  const e = arr[20], e2 = arr[19], n = Math.hypot(e[0] - e2[0], e[1] - e2[1]), ux = (e[0] - e2[0]) / n, uy = (e[1] - e2[1]) / n;
-  const trail = Array.from({ length: 10 }, (_, j) => T.q3Ball(lt - (10 - j) / 60));
-  const snap = cut ? clamp(ct / 0.08) : 0;
-  const sx = P[0], sy = P[1] + R * 0.5;
+  const g = lt - T.GO, shake = g > 0 && g < 0.6 ? 7 * Math.sin(g * 70) * Math.exp(-g * 7) : 0;
+  const fi = Math.floor((lt - T.Q3_TIP) * T.FPS);
+  const fall = fi >= 0 ? T.Q3_FALL[Math.min(fi, T.Q3_FALL.length - 1)] : null;
+  const landT = T.Q3_LANDED - 0.18, lg = lt - landT;
   return <svg width={W} height={1920} style={{ position: 'absolute', left: 0, top: 0 }}>
-    <circle cx={P[0]} cy={P[1]} r={R} fill="none" stroke="#fff" strokeWidth={3} strokeDasharray="6 14" opacity={0.45} />
-    <path d={path(arr)} fill="none" stroke={MUTED} strokeWidth={5} />
-    <polygon points={`${e[0] + ux * 24},${e[1] + uy * 24} ${e[0] - uy * 14},${e[1] + ux * 14} ${e[0] + uy * 14},${e[1] - ux * 14}`} fill={MUTED} />
-    {opts.map((o, i) => <path key={i} d={path(o)} fill="none" stroke={T.CHIP[i]} strokeWidth={7} strokeDasharray="20 14" strokeLinecap="round" opacity={rev && i !== T.Q3_ANSWER ? 0.2 : 0.9} />)}
-    {tagPos.map((p, i) => <Tag key={i} x={p[0]} y={p[1]} t={T.LETTERS[i]} c={T.CHIP[i]} />)}
-    {cut && <line x1={B[0]} y1={B[1]} x2={Math.min(ball[0], 1100)} y2={B[1]} stroke={T.CHIP[0]} strokeWidth={9} strokeLinecap="round" />}
-    {/* string */}
-    {!cut && <line x1={P[0]} y1={P[1]} x2={ball[0]} y2={ball[1]} stroke="#fff" strokeWidth={5} />}
-    {cut && <line x1={P[0]} y1={P[1]} x2={sx} y2={sy} stroke="#fff" strokeWidth={5} opacity={clamp(1 - ct / 0.8)} />}
-    {cut && <line x1={ball[0]} y1={ball[1]} x2={ball[0] - 20 * ct} y2={ball[1] - R * 0.5} stroke="#fff" strokeWidth={5} opacity={clamp(1 - ct / 0.3)} />}
-    <circle cx={P[0]} cy={P[1]} r={14} fill="#fff" />
-    {/* scissors */}
-    <g transform={`translate(${sx - 6},${sy}) rotate(-90)`}>
-      <g transform={`rotate(${-18 + 18 * snap})`}><circle cx={-24} cy={36} r={14} fill="none" stroke="#fff" strokeWidth={6} /><line x1={-16} y1={24} x2={20} y2={-34} stroke="#fff" strokeWidth={7} strokeLinecap="round" /></g>
-      <g transform={`rotate(${18 - 18 * snap})`}><circle cx={24} cy={36} r={14} fill="none" stroke="#fff" strokeWidth={6} /><line x1={16} y1={24} x2={-20} y2={-34} stroke="#fff" strokeWidth={7} strokeLinecap="round" /></g>
+    <line x1={60} y1={T.Q3_GROUND} x2={1000} y2={T.Q3_GROUND} stroke="#fff" strokeWidth={6} />
+    <g transform={`translate(${shake},0)`}>
+      {T.Q3_TOWERS.map((tw, k) => {
+        const dim = rev && k !== T.Q3_ANSWER ? 0.45 : 1;
+        const mean = tw.offs.reduce((p, c) => p + c, 0) / tw.offs.length;
+        return <g key={k} opacity={dim}>
+          {tw.offs.map((o, j) => {
+            const isFalling = k === 2 && j === 3 && fall;
+            if (isFalling) return null;
+            return <rect key={j} x={tw.cx + o - T.BW / 2} y={T.Q3_GROUND - T.BH * (j + 1)} width={T.BW} height={T.BH - 4} rx={8} fill={T.CHIP[k]} opacity={0.55 + 0.15 * j} />;
+          })}
+          <Tag x={tw.cx + mean} y={T.Q3_GROUND - 4 * T.BH - 70} t={T.LETTERS[k]} c={T.CHIP[k]} />
+        </g>;
+      })}
     </g>
-    {cut && ct < 0.4 && <circle cx={sx} cy={sy} r={10 + 70 * easeOutCubic(ct / 0.4)} fill="none" stroke="#fff" strokeWidth={5 * (1 - ct / 0.4)} />}
-    {trail.map((q, j) => <circle key={j} cx={q[0]} cy={q[1]} r={12 + j} fill="#fff" opacity={0.04 + 0.02 * j} />)}
-    <circle cx={ball[0]} cy={ball[1]} r={30} fill="#fff" />
+    {fall && <rect x={-T.BW / 2} y={-T.BH / 2 + 2} width={T.BW} height={T.BH - 4} rx={8} fill={T.CHIP[2]} transform={`translate(${fall.x},${fall.y}) rotate(${(fall.th * 180) / Math.PI})`} />}
+    {lg > 0 && lg < 0.6 && [0, 1, 2, 3, 4, 5].map((k) => { const d = (k - 2.5) * 0.5, q = lg / 0.6; return <circle key={k} cx={T.Q3_FALL.at(-1)!.x + d * 220 * q} cy={T.Q3_GROUND - 10 - 60 * q * (1 - q) * 2} r={9 * (1 - q)} fill={T.CHIP[2]} opacity={1 - q} />; })}
   </svg>;
 };
 
