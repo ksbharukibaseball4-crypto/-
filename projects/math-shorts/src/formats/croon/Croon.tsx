@@ -1,15 +1,23 @@
-import React from 'react';
-import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from 'remotion';
+import React, { useEffect, useState } from 'react';
+import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame } from 'remotion';
 import { loadFonts } from '../../lib/fonts';
 import { clamp } from '../../lib/easing';
 import { Caption, GOLD, INK, MOON, Sky, SkyDefs, Title } from '../../lib/mystic';
 import { W } from '../../lib/safeZone';
-import { BALL, BALLS, CAPTURES, CX, CYS, JACKPOT, TIERS, TILT, WALL, ballNo, ballsAt, entryPt, holeAt, litAt as litK, slidePt, toScreen } from './model';
+import { BALL, CAPTURES, CX, CYS, HOLES, JACKPOT, START, TIERS, TILT, WALL, ballsAt, entryPt, litTarget, slidePt, toScreen } from './model';
 
 loadFonts();
-export const DUR = 32, FPS = 60;
+export const DUR = 20, FPS = 60;
+type Bin = { N: number; F: number; a: Float32Array };
+let cache: Bin | null = null;
+const useBin = () => {
+  const [d, setD] = useState<Bin | null>(cache);
+  const [h] = useState(() => (cache ? null : delayRender('croon')));
+  useEffect(() => { if (cache) return; fetch(staticFile('data/croon.bin')).then((r) => r.arrayBuffer()).then((buf) => { const a = new Float32Array(buf); cache = { N: a[0], F: a[1], a: a.subarray(2) }; setD(cache); if (h !== null) continueRender(h); }); }, [h]);
+  return d;
+};
 const fade = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
-const HR = 17, START = [CX, 430];
+const HR = 17;
 const slidePath = (k: number, back: boolean) => {
   let d = '', pen = false;
   for (let i = 0; i <= 160; i++) { const p = slidePt(k, i / 160); if (p.back === back) { d += `${pen ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`; pen = true; } else pen = false; }
@@ -22,8 +30,11 @@ const Ball: React.FC<{ b: ReturnType<typeof ballsAt>[number] }> = ({ b }) => <g 
 </g>;
 
 export const Croon: React.FC<{ audio?: string }> = ({ audio }) => {
-  const t = useCurrentFrame() / FPS, jp = fade(t, JACKPOT, JACKPOT + 1.2), bs = ballsAt(t);
-  const litAt = (k: number) => litK(k, t);
+  const f = useCurrentFrame(), t = f / FPS, jp = fade(t, JACKPOT, JACKPOT + 1.2), d = useBin();
+  const N = d ? d.N : 0, get = (fr: number, i: number) => { if (!d) return [0, 0, 0, 0, 0]; const k = Math.min(Math.max(fr, 0), d.F - 1), o = (k * d.N + i) * 5; return [d.a[o], d.a[o + 1], d.a[o + 2], d.a[o + 3], d.a[o + 4]]; };
+  const bs = d ? ballsAt(get, N, f) : [];
+  const litAt = (k: number) => { if (!d) return 0; let m = 0; for (let j = 0; j <= 30; j += 3) m = Math.max(m, litTarget(get, N, f - j, k) * (1 - j / 33)); return Math.max(m, jp); };
+  let fed = 0; if (d) for (let i = 0; i < N; i++) { for (let fr = 0; fr <= f; fr += 6) if (get(fr, i)[0] !== 0) { fed++; break; } }
   const flashes = CAPTURES.map(([ct, k, h, w]) => ({ k, h, w, a: t >= ct ? 1 - clamp((t - ct) / 0.9) : 0, ct }));
   const rays = Array.from({ length: 28 }, (_, i) => (i / 28) * 2 * Math.PI + t * 0.08);
   const scene = (
@@ -41,7 +52,7 @@ export const Croon: React.FC<{ audio?: string }> = ({ audio }) => {
           <ellipse cx={CX} cy={cy} rx={R + 6} ry={ry + 3} fill="none" stroke={rimC} strokeWidth={10} opacity={0.12 + 0.4 * lit} filter="url(#halo)" />
           <ellipse cx={CX} cy={cy} rx={R} ry={ry} fill="none" stroke={rimC} strokeWidth={2.6} opacity={0.75 + 0.25 * lit} />
           {Array.from({ length: T.holes }, (_, i) => {
-            const [hx, hy] = holeAt(k, i, t), [sx, sy] = toScreen(k, hx, hy), win = i === T.win;
+            const [hx, hy] = HOLES[k][i], [sx, sy] = toScreen(k, hx, hy), win = i === T.win;
             const fl = flashes.filter((e) => e.k === k && e.h === i).reduce((m, e) => Math.max(m, e.a), 0), c = win ? GOLD : MOON;
             return <g key={i}>
               <ellipse cx={sx} cy={sy} rx={HR + 10 + 30 * fl} ry={(HR + 10 + 30 * fl) * TILT} fill={c} opacity={(win ? 0.35 : 0.12) + 0.5 * fl + (win ? 0.3 * jp : 0)} filter="url(#halo)" />
@@ -76,8 +87,8 @@ export const Croon: React.FC<{ audio?: string }> = ({ audio }) => {
         {jp > 0 && Array.from({ length: 40 }, (_, i) => { const s = (i * 0.618) % 1, x = 120 + ((i * 263) % 840), y0 = 1450 - ((i * 137) % 300), u = (t - JACKPOT - s * 0.8) * 0.5; if (u < 0) return null; const y = y0 - u * (380 + s * 300); return <circle key={i} cx={x + 20 * Math.sin(u * 4 + i)} cy={y} r={1.4 + 1.6 * s} fill={i % 3 ? GOLD : '#fff'} opacity={clamp(1 - u * 0.9) * 0.9} filter="url(#g)" />; })}
       </svg>
       <Title text="Three dishes" />
-      <Caption text={`BALL ${Math.max(1, ballNo(t))}`} top={1490} op={0.7 * fade(t, 0.5, 1.2) * (1 - fade(t, JACKPOT + 0.3, JACKPOT + 0.9))} />
-      <Caption text={`BALL ${BALLS.length} · ABOUT 1 IN 60`} top={1490} op={0.8 * fade(t, JACKPOT + 1, JACKPOT + 2)} />
+      <Caption text={`BALL ${Math.max(1, fed)}`} top={1490} op={0.7 * fade(t, 0.5, 1.2) * (1 - fade(t, JACKPOT + 0.3, JACKPOT + 0.9))} />
+      <Caption text={`${N} BALLS · ABOUT 1 IN 50`} top={1490} op={0.8 * fade(t, JACKPOT + 1, JACKPOT + 2)} />
     </AbsoluteFill>
   );
 };

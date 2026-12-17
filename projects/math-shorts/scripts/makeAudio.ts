@@ -48,7 +48,7 @@ let notes, key, file, dur;
 if (fmt === 'galton') {
   notes = galtonNotes(); key = GALTON_KEY; file = 'galton.wav'; dur = GALTON_DUR;
 } else if (fmt === 'croon') {
-  notes = croonNotes(); key = CROON_KEY; file = 'croon.wav'; dur = 32;
+  notes = croonNotes(); key = CROON_KEY; file = 'croon.wav'; dur = 20;
 } else if (fmt === 'pachi') {
   notes = pachiNotes(); key = PACHI_KEY; file = 'pachi.wav'; dur = 20;
 } else if (fmt === 'primes') {
