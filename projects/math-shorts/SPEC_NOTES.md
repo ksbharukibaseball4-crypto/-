@@ -237,3 +237,9 @@
 - lookup：森シーン（forest/scene.py）を真上（少し前）に向けて歩く。視界が少しずつ回転。星5000。
 - tower：半径3.2m・高さ44mの石積み塔（目地・矢狭間）、螺旋階段（1段0.2m・11°）、中心柱、天窓。1秒6.2段で昇り、最後は加速して天窓を見上げる。
 - 音（key Eb）：grass＝露が実際に目の前を通過した瞬間、lookup＝光の粒が頭上を通過した瞬間、tower＝実際の一段ごとの小さな足音＋一周ごとの鐘。最後に和音。
+
+## Venus rose 8:13 (samples/venus_rose.mp4)
+- scripts/venus/render.py: Python renderer, 4 segment workers (`render.py <f0> <f1> <out>`), `render.py events` prints closest-approach times.
+- Real periods (Earth 365.256 d, Venus 224.701 d), circular orbits; outer-planet distances compressed in the intro.
+- 0–6 s tilted solar system → zoom to top view; 6–16 s Earth–Venus line every 3 days over 2922 days; markers at the 5 real inferior conjunctions; 16–19 s pentagram, golden rectangle/spiral, "8 : 13".
+- scripts/venus/sound.py: soft low D-pentatonic tones (D2…D3) at each conjunction + low chord at the pentagram. No BGM.
