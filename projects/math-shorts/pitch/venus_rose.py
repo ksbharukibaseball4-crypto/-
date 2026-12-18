@@ -63,7 +63,7 @@ def rose(days, overlay=False):
         syn = 1 / (1 / TV - 1 / TE); pts = []
         for k in range(5):
             t = k * syn; a = 2 * math.pi * t / TE; pts.append((cx + S * RV * math.cos(a), cy - S * RV * math.sin(a)))
-        order = [0, 2, 4, 1, 3, 0]
+        order = [0, 1, 2, 3, 4, 0]
         for i in range(5): d.line([pts[order[i]], pts[order[i + 1]]], fill=CREAM, width=3)   # pentagram (conjunction points)
         for p in pts: d.ellipse([p[0] - 6, p[1] - 6, p[0] + 6, p[1] + 6], outline=CREAM, width=2)
         d.ellipse([cx - S * RV, cy - S * RV, cx + S * RV, cy + S * RV], outline=CREAM, width=2)
