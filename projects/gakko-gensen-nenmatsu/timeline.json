@@ -1,0 +1,700 @@
+{
+ "engine": "none",
+ "duration": 73.32,
+ "fps": 30,
+ "scenes": [
+  {
+   "index": 0,
+   "start": 0.0,
+   "end": 3.206,
+   "speech": 2.286,
+   "chunks": [
+    {
+     "display": "4月。",
+     "reading": "4月。",
+     "sentence": 0,
+     "start": 0.12,
+     "end": 0.406
+    },
+    {
+     "display": "ユイは、",
+     "reading": "ユイは、",
+     "sentence": 1,
+     "start": 0.406,
+     "end": 0.834
+    },
+    {
+     "display": "初めての",
+     "reading": "初めての",
+     "sentence": 1,
+     "start": 0.834,
+     "end": 1.406
+    },
+    {
+     "display": "給料日を",
+     "reading": "給料日を",
+     "sentence": 1,
+     "start": 1.406,
+     "end": 1.977
+    },
+    {
+     "display": "迎えた。",
+     "reading": "迎えた。",
+     "sentence": 1,
+     "start": 1.977,
+     "end": 2.406
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "start": 3.206,
+   "end": 5.554,
+   "speech": 1.429,
+   "chunks": [
+    {
+     "display": "明細を見て、",
+     "reading": "明細を見て、",
+     "sentence": 2,
+     "start": 3.326,
+     "end": 4.04
+    },
+    {
+     "display": "手が止まる。",
+     "reading": "手が止まる。",
+     "sentence": 2,
+     "start": 4.04,
+     "end": 4.754
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "start": 5.554,
+   "end": 8.189,
+   "speech": 1.714,
+   "chunks": [
+    {
+     "display": "支給額と",
+     "reading": "支給額と",
+     "sentence": 3,
+     "start": 5.674,
+     "end": 6.246
+    },
+    {
+     "display": "振込額が、",
+     "reading": "振込額が、",
+     "sentence": 3,
+     "start": 6.246,
+     "end": 6.817
+    },
+    {
+     "display": "合わない。",
+     "reading": "合わない。",
+     "sentence": 3,
+     "start": 6.817,
+     "end": 7.389
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "start": 8.189,
+   "end": 11.537,
+   "speech": 2.429,
+   "chunks": [
+    {
+     "display": "引かれていたのは、",
+     "reading": "引かれていたのは、",
+     "sentence": 4,
+     "start": 8.309,
+     "end": 9.451
+    },
+    {
+     "display": "税金と",
+     "reading": "税金と",
+     "sentence": 4,
+     "start": 9.451,
+     "end": 9.88
+    },
+    {
+     "display": "保険料だった。",
+     "reading": "保険料だった。",
+     "sentence": 4,
+     "start": 9.88,
+     "end": 10.737
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "start": 11.537,
+   "end": 15.457,
+   "speech": 3.0,
+   "chunks": [
+    {
+     "display": "所得税は、",
+     "reading": "所得税は、",
+     "sentence": 5,
+     "start": 11.657,
+     "end": 12.229
+    },
+    {
+     "display": "会社が",
+     "reading": "会社が",
+     "sentence": 5,
+     "start": 12.229,
+     "end": 12.657
+    },
+    {
+     "display": "ユイの代わりに",
+     "reading": "ユイの代わりに",
+     "sentence": 5,
+     "start": 12.657,
+     "end": 13.657
+    },
+    {
+     "display": "先に払っていた。",
+     "reading": "先に払っていた。",
+     "sentence": 5,
+     "start": 13.657,
+     "end": 14.657
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "start": 15.457,
+   "end": 19.806,
+   "speech": 3.429,
+   "chunks": [
+    {
+     "display": "これが",
+     "reading": "これが",
+     "sentence": 6,
+     "start": 15.577,
+     "end": 16.006
+    },
+    {
+     "display": "「源泉徴収」。",
+     "reading": "「源泉徴収」。",
+     "sentence": 6,
+     "start": 16.006,
+     "end": 16.863
+    },
+    {
+     "display": "誰も教えてくれなかった",
+     "reading": "誰も教えてくれなかった",
+     "sentence": 7,
+     "start": 16.863,
+     "end": 18.434
+    },
+    {
+     "display": "仕組みだ。",
+     "reading": "仕組みだ。",
+     "sentence": 7,
+     "start": 18.434,
+     "end": 19.006
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "start": 19.806,
+   "end": 23.011,
+   "speech": 2.286,
+   "chunks": [
+    {
+     "display": "5月、",
+     "reading": "5月、",
+     "sentence": 8,
+     "start": 19.926,
+     "end": 20.211
+    },
+    {
+     "display": "6月、",
+     "reading": "6月、",
+     "sentence": 8,
+     "start": 20.211,
+     "end": 20.497
+    },
+    {
+     "display": "7月。",
+     "reading": "7月。",
+     "sentence": 8,
+     "start": 20.497,
+     "end": 20.783
+    },
+    {
+     "display": "毎月、",
+     "reading": "毎月、",
+     "sentence": 9,
+     "start": 20.783,
+     "end": 21.069
+    },
+    {
+     "display": "毎月、",
+     "reading": "毎月、",
+     "sentence": 9,
+     "start": 21.069,
+     "end": 21.354
+    },
+    {
+     "display": "引かれていく。",
+     "reading": "引かれていく。",
+     "sentence": 9,
+     "start": 21.354,
+     "end": 22.211
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "start": 23.011,
+   "end": 25.646,
+   "speech": 1.714,
+   "chunks": [
+    {
+     "display": "秋。",
+     "reading": "秋。",
+     "sentence": 10,
+     "start": 23.131,
+     "end": 23.274
+    },
+    {
+     "display": "ユイは、",
+     "reading": "ユイは、",
+     "sentence": 11,
+     "start": 23.274,
+     "end": 23.703
+    },
+    {
+     "display": "生命保険に",
+     "reading": "生命保険に",
+     "sentence": 11,
+     "start": 23.703,
+     "end": 24.417
+    },
+    {
+     "display": "入った。",
+     "reading": "入った。",
+     "sentence": 11,
+     "start": 24.417,
+     "end": 24.846
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "start": 25.646,
+   "end": 28.994,
+   "speech": 2.429,
+   "chunks": [
+    {
+     "display": "でも、",
+     "reading": "でも、",
+     "sentence": 12,
+     "start": 25.766,
+     "end": 26.051
+    },
+    {
+     "display": "毎月の税金は",
+     "reading": "毎月の税金は",
+     "sentence": 12,
+     "start": 26.051,
+     "end": 26.909
+    },
+    {
+     "display": "そのことを",
+     "reading": "そのことを",
+     "sentence": 12,
+     "start": 26.909,
+     "end": 27.623
+    },
+    {
+     "display": "知らない。",
+     "reading": "知らない。",
+     "sentence": 12,
+     "start": 27.623,
+     "end": 28.194
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "start": 28.994,
+   "end": 33.057,
+   "speech": 3.143,
+   "chunks": [
+    {
+     "display": "引かれていたのは、",
+     "reading": "引かれていたのは、",
+     "sentence": 13,
+     "start": 29.114,
+     "end": 30.257
+    },
+    {
+     "display": "あくまで",
+     "reading": "あくまで",
+     "sentence": 13,
+     "start": 30.257,
+     "end": 30.828
+    },
+    {
+     "display": "「見込み」の額だった。",
+     "reading": "「見込み」の額だった。",
+     "sentence": 13,
+     "start": 30.828,
+     "end": 32.257
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "start": 33.057,
+   "end": 35.691,
+   "speech": 1.714,
+   "chunks": [
+    {
+     "display": "11月。",
+     "reading": "11月。",
+     "sentence": 14,
+     "start": 33.177,
+     "end": 33.606
+    },
+    {
+     "display": "会社から、",
+     "reading": "会社から、",
+     "sentence": 15,
+     "start": 33.606,
+     "end": 34.177
+    },
+    {
+     "display": "書類が届く。",
+     "reading": "書類が届く。",
+     "sentence": 15,
+     "start": 34.177,
+     "end": 34.891
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "start": 35.691,
+   "end": 38.897,
+   "speech": 2.286,
+   "chunks": [
+    {
+     "display": "ユイは、",
+     "reading": "ユイは、",
+     "sentence": 16,
+     "start": 35.811,
+     "end": 36.24
+    },
+    {
+     "display": "保険の証明書を",
+     "reading": "保険の証明書を",
+     "sentence": 16,
+     "start": 36.24,
+     "end": 37.24
+    },
+    {
+     "display": "添えて出した。",
+     "reading": "添えて出した。",
+     "sentence": 16,
+     "start": 37.24,
+     "end": 38.097
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "start": 38.897,
+   "end": 42.817,
+   "speech": 3.0,
+   "chunks": [
+    {
+     "display": "12月。",
+     "reading": "12月。",
+     "sentence": 17,
+     "start": 39.017,
+     "end": 39.446
+    },
+    {
+     "display": "会社は、",
+     "reading": "会社は、",
+     "sentence": 18,
+     "start": 39.446,
+     "end": 39.874
+    },
+    {
+     "display": "ユイの1年分の税金を",
+     "reading": "ユイの1年分の税金を",
+     "sentence": 18,
+     "start": 39.874,
+     "end": 41.303
+    },
+    {
+     "display": "計算し直す。",
+     "reading": "計算し直す。",
+     "sentence": 18,
+     "start": 41.303,
+     "end": 42.017
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "start": 42.817,
+   "end": 46.451,
+   "speech": 2.714,
+   "chunks": [
+    {
+     "display": "これが",
+     "reading": "これが",
+     "sentence": 19,
+     "start": 42.937,
+     "end": 43.366
+    },
+    {
+     "display": "「年末調整」。",
+     "reading": "「年末調整」。",
+     "sentence": 19,
+     "start": 43.366,
+     "end": 44.223
+    },
+    {
+     "display": "1年分の",
+     "reading": "1年分の",
+     "sentence": 20,
+     "start": 44.223,
+     "end": 44.794
+    },
+    {
+     "display": "答え合わせだ。",
+     "reading": "答え合わせだ。",
+     "sentence": 20,
+     "start": 44.794,
+     "end": 45.651
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "start": 46.451,
+   "end": 49.657,
+   "speech": 2.286,
+   "chunks": [
+    {
+     "display": "12月の給料日。",
+     "reading": "12月の給料日。",
+     "sentence": 21,
+     "start": 46.571,
+     "end": 47.571
+    },
+    {
+     "display": "いつもより、",
+     "reading": "いつもより、",
+     "sentence": 22,
+     "start": 47.571,
+     "end": 48.286
+    },
+    {
+     "display": "少し多い。",
+     "reading": "少し多い。",
+     "sentence": 22,
+     "start": 48.286,
+     "end": 48.857
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "start": 49.657,
+   "end": 53.006,
+   "speech": 2.429,
+   "chunks": [
+    {
+     "display": "引きすぎていた税金が、",
+     "reading": "引きすぎていた税金が、",
+     "sentence": 23,
+     "start": 49.777,
+     "end": 51.206
+    },
+    {
+     "display": "戻ってきたのだ。",
+     "reading": "戻ってきたのだ。",
+     "sentence": 23,
+     "start": 51.206,
+     "end": 52.206
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "start": 53.006,
+   "end": 57.068,
+   "speech": 3.143,
+   "chunks": [
+    {
+     "display": "しかも今年は、",
+     "reading": "しかも今年は、",
+     "sentence": 24,
+     "start": 53.126,
+     "end": 53.983
+    },
+    {
+     "display": "所得税の壁が",
+     "reading": "所得税の壁が",
+     "sentence": 24,
+     "start": 53.983,
+     "end": 54.84
+    },
+    {
+     "display": "178万円に",
+     "reading": "178万円に",
+     "sentence": 24,
+     "start": 54.84,
+     "end": 55.697
+    },
+    {
+     "display": "上がった。",
+     "reading": "上がった。",
+     "sentence": 24,
+     "start": 55.697,
+     "end": 56.268
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "start": 57.068,
+   "end": 60.846,
+   "speech": 2.857,
+   "chunks": [
+    {
+     "display": "その分も、",
+     "reading": "その分も、",
+     "sentence": 25,
+     "start": 57.188,
+     "end": 57.76
+    },
+    {
+     "display": "この年末調整で",
+     "reading": "この年末調整で",
+     "sentence": 25,
+     "start": 57.76,
+     "end": 58.76
+    },
+    {
+     "display": "まとめて",
+     "reading": "まとめて",
+     "sentence": 25,
+     "start": 58.76,
+     "end": 59.331
+    },
+    {
+     "display": "反映される。",
+     "reading": "反映される。",
+     "sentence": 25,
+     "start": 59.331,
+     "end": 60.046
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "start": 60.846,
+   "end": 64.908,
+   "speech": 3.143,
+   "chunks": [
+    {
+     "display": "書類を出し忘れた同期は、",
+     "reading": "書類を出し忘れた同期は、",
+     "sentence": 26,
+     "start": 60.966,
+     "end": 62.537
+    },
+    {
+     "display": "保険の分が",
+     "reading": "保険の分が",
+     "sentence": 26,
+     "start": 62.537,
+     "end": 63.251
+    },
+    {
+     "display": "戻らなかった。",
+     "reading": "戻らなかった。",
+     "sentence": 26,
+     "start": 63.251,
+     "end": 64.108
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "start": 64.908,
+   "end": 68.543,
+   "speech": 2.714,
+   "chunks": [
+    {
+     "display": "あなたの",
+     "reading": "あなたの",
+     "sentence": 27,
+     "start": 65.028,
+     "end": 65.6
+    },
+    {
+     "display": "12月の明細にも、",
+     "reading": "12月の明細にも、",
+     "sentence": 27,
+     "start": 65.6,
+     "end": 66.743
+    },
+    {
+     "display": "この物語がある。",
+     "reading": "この物語がある。",
+     "sentence": 27,
+     "start": 66.743,
+     "end": 67.743
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "start": 68.543,
+   "end": 73.32,
+   "speech": 3.857,
+   "chunks": [
+    {
+     "display": "情報提供目的です。",
+     "reading": "情報提供目的です。",
+     "sentence": 28,
+     "start": 68.663,
+     "end": 69.806
+    },
+    {
+     "display": "詳しくは",
+     "reading": "詳しくは",
+     "sentence": 29,
+     "start": 69.806,
+     "end": 70.377
+    },
+    {
+     "display": "国税庁のサイトで",
+     "reading": "国税庁のサイトで",
+     "sentence": 29,
+     "start": 70.377,
+     "end": 71.52
+    },
+    {
+     "display": "ご確認ください。",
+     "reading": "ご確認ください。",
+     "sentence": 29,
+     "start": 71.52,
+     "end": 72.52
+    }
+   ]
+  }
+ ]
+}

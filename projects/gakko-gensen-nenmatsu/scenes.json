@@ -1,0 +1,165 @@
+{
+ "title": "源泉徴収と年末調整",
+ "asof": "2026年12月時点",
+ "pr": false,
+ "voice": {
+  "cps": 7.0,
+  "tail": 0.8
+ },
+ "scenes": [
+  {
+   "role": "hook",
+   "text": "4月。/ユイは、/初めての/給料日を/迎えた。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "hook",
+   "text": "明細を見て、/手が止まる。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "hook",
+   "text": "支給額と/振込額が、/合わない。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "premise",
+   "text": "引かれていたのは、/税金と/保険料だった。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "所得税は、/会社が/ユイの代わりに/先に払っていた。",
+   "visual": {
+    "type": "scroll"
+   },
+   "note": "原則、払った月の翌月10日までに納付"
+  },
+  {
+   "role": "mechanism",
+   "text": "これが/「源泉徴収」。/誰も教えてくれなかった/仕組みだ。",
+   "visual": {
+    "type": "scroll"
+   },
+   "note": "1940年（昭和15年）に始まった制度"
+  },
+  {
+   "role": "mechanism",
+   "text": "5月、/6月、/7月。/毎月、/毎月、/引かれていく。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "秋。/ユイは、/生命保険に/入った。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "でも、/毎月の税金は/そのことを/知らない。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "引かれていたのは、/あくまで/「見込み」の額だった。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "11月。/会社から、/書類が届く。",
+   "visual": {
+    "type": "scroll"
+   },
+   "note": "保険料控除申告書など"
+  },
+  {
+   "role": "mechanism",
+   "text": "ユイは、/保険の証明書を/添えて出した。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "12月。/会社は、/ユイの1年分の税金を/計算し直す。",
+   "visual": {
+    "type": "scroll"
+   },
+   "note": "通常はその年の最後の給料のとき"
+  },
+  {
+   "role": "mechanism",
+   "text": "これが/「年末調整」。/1年分の/答え合わせだ。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "example",
+   "text": "12月の給料日。/いつもより、/少し多い。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "example",
+   "text": "引きすぎていた税金が、/戻ってきたのだ。",
+   "visual": {
+    "type": "scroll"
+   },
+   "note": "足りなかった場合は追加で引かれる"
+  },
+  {
+   "role": "example",
+   "text": "しかも今年は、/所得税の壁が/178万円に/上がった。",
+   "visual": {
+    "type": "scroll"
+   },
+   "note": "令和8年分から。令和8年12月1日施行"
+  },
+  {
+   "role": "example",
+   "text": "その分も、/この年末調整で/まとめて/反映される。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "action",
+   "text": "書類を出し忘れた同期は、/保険の分が/戻らなかった。",
+   "visual": {
+    "type": "scroll"
+   },
+   "note": "後から確定申告で受けられる"
+  },
+  {
+   "role": "outro",
+   "text": "あなたの/12月の明細にも、/この物語がある。",
+   "visual": {
+    "type": "scroll"
+   }
+  },
+  {
+   "role": "disclaimer",
+   "text": "情報提供目的です。/詳しくは/国税庁のサイトで/ご確認ください。",
+   "visual": {
+    "type": "scroll"
+   }
+  }
+ ]
+}
