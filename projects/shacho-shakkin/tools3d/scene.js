@@ -149,8 +149,8 @@ S[2] = { d: { kyuryo: [0, 2.4, 0, 2.2, 1, .25], h1: [0, 0.1, 0, 2.4, .35, .05], 
 S[3] = { d: { kyuryo: [0, 0.4, 0, 2.5, .55, .25] }, person: [...PERS_L, .8], words: 1 };
 S[4] = { d: { kyuryo: [0, 0.0, 0, 2.5, 1, .15], cap: [0, 1.7, 0, 2.3, 1, .05] }, person: [...PERS_L, 1], ceiling: 1 };
 S[5] = { d: { h1: [0, 1.6, 0, 2.3, .3, .03], h2: [0, -0.6, 0, 2.5, .22, .03] }, person: [...PERS_C, 1] };
-S[6] = { d: { bank: d([0, 3.3, 0, 2.0], 1, .3), kaisha: d([0, 0.6, 0, 2.45], 1, .4), pool: d([0, -1.9, 0, 1.85], .55, .1) }, spiral: 1, person: [...PERS_L, .9] };
-S[7] = { d: { bank: d(B, 1, .3), kaisha: d(K, 1, .4) }, flow: { loan: 1 }, big: '約8割', person: [...PERS_L, .9] };
+S[6] = { d: { bank: d([0, 3.3, 0, 2.0], 1, .3), kaisha: d([0, 0.6, 0, 2.45], 1, .4), pool: d([0, -1.9, 0, 1.85], .55, .1) }, spiral: 1 };
+S[7] = { d: { bank: d(B, 1, .3), kaisha: d(K, 1, .4) }, flow: { loan: 1 }, big: '約8割' };
 S[8] = { d: { bank: d(B, 1, .3), kaisha: d(K, 1, .4) }, flow: { loan: .7 }, big: '年4〜5%', big2: '個人ローンの上限は　年15〜20%' };
 S[9] = { d: { bank: d(B, 1, .3), kaisha: d(K, 1, .5) }, flow: { loan: .7, salary: 1 }, person: [...PERS_L, 1] };
 S[10] = { d: { bank: d(B, 1, .3), kaisha: d(K, 1, .5), tax: [2.9, 1.5, 0.6, 1.0, 1, .1] }, flow: { loan: .5 }, bypass: 1, big: '借入 ≠ 売上' };
@@ -164,6 +164,13 @@ S[17] = { d: { kaisha: [0, -0.2, 0, 2.4, 1, .6], e1: [0, 0, 0, .62, 1, .3], e2: 
 S[18] = { d: { bank: [0, 3.9, 0, 1.95, .9, .5], kaisha: [0, 1.2, 0, 2.4, 1, 1.2] }, flow: { loan: .8, interest: .5 }, spiral: .6, person: [...PERS_C, 1] };
 S[19] = { d: { bank: [0, 4.3, 0, 1.85, .7, .5], kaisha: [0, 1.7, 0, 2.3, .8, 1.2] }, spiral: .5, person: [...PERS_C, 1], spot: 1 };
 S[20] = { d: {}, person: [...PERS_C, 0] };
+// [azDeg, elDeg, dist, targetY, azSpeed deg/s, push(0..), fov, targetYend]
+const CAM = { 1: [-25, 4, 14, 0.4, 2.5, 0.12, 30], 2: [0, 20, 31, 2.4, 0, 0, 30, -1.2], 3: [0, 84, 27, 0.4, 7, 0.06, 30], 4: [32, 3, 16, 0.9, -2.5, 0.1, 30],
+  5: [0, 38, 48, -0.6, 0, -0.08, 30], 6: [-75, 14, 33, 0.4, 16, 0.05, 30], 7: [12, -7, 27, 1.2, 2, 0.06, 30], 8: [0, 30, 30, 1.4, 3, 0.08, 30],
+  9: [-38, 7, 24, -0.9, 2.5, 0.06, 30], 10: [38, 13, 28, 0.6, -2.5, 0.05, 30], 11: [-12, 22, 19, -1.8, 3, 0.1, 30], 12: [0, 12, 34, 0, 4, 0.38, 30],
+  13: [0, 24, 36, 0.9, 9, 0.05, 30], 14: [22, 18, 37, 0, -4, 0.05, 30], 15: [0, 15, 33, 0, 48, 0, 30], 16: [-16, 9, 23, 0.4, 2.5, 0.08, 30],
+  17: [0, 58, 33, -1.4, 11, 0.05, 30], 18: [0, 2, 27, -0.9, 1.2, 0.06, 32], 19: [0, 22, 32, -0.2, 0, -0.3, 30], 20: [0, 26, 42, 1.6, 0, 0, 30] };
+const FLASH = new Set([1, 6, 7, 10, 12, 13, 15]);
 const KW = { 1: '変えられません', 2: '本質', 3: '事業をしろ', 4: '限界', 5: 'やみくもに', 6: '仕組み', 7: '約8割', 8: '利率が低い', 9: 'そこから', 10: '売上じゃない', 11: 'キャッシュ', 12: '年10%', 13: '60万円', 14: '増やしていく', 15: '回し続ける', 16: '社宅', 17: '経費', 18: '怖がらない', 19: '昨日のあなた', 20: '' };
 const NAMES = Object.keys(COL);
 function lastDisc(nm, n) { for (let j = n; j >= 1; j--) if (S[j].d[nm]) return S[j].d[nm]; for (let j = n; j <= 20; j++) if (S[j].d[nm]) return S[j].d[nm]; return [0, 0, 0, 2, 0, 0]; }
@@ -183,6 +190,7 @@ function state(t) {
 // ---------------- overlay ----------------
 const ov = document.getElementById('ov'), svg = document.getElementById('svg');
 const labEls = {}; for (const k of NAMES) { const e = document.createElement('div'); e.className = 'lab'; ov.appendChild(e); labEls[k] = e; }
+const shade = document.createElement('div'); shade.style.cssText='position:absolute;left:0;top:1080px;width:1080px;height:560px;background:radial-gradient(ellipse 60% 45% at 50% 52%, rgba(4,3,8,.72), rgba(4,3,8,0) 100%)'; ov.appendChild(shade);
 const subEl = document.createElement('div'); subEl.className = 'sub'; ov.appendChild(subEl);
 const bigEl = document.createElement('div'); bigEl.className = 'big'; ov.appendChild(bigEl);
 const big2El = document.createElement('div'); big2El.className = 'big'; ov.appendChild(big2El);
@@ -212,9 +220,17 @@ window.renderAt = (t) => {
   const { n, u, disc, ex, fl, person } = state(t);
   NP = 0;
   const fadeAll = n === 20 ? 1 - ease((t - SC[19].start) / 1.4) : 1;
-  // camera drift
-  const az = 0.16 * Math.sin(t * 0.045) + 0.04 * Math.sin(t * 0.13), rad = 33.5 - 0.8 * Math.sin(t * 0.035);
-  camera.position.set(Math.sin(az) * rad, 6.6 + 0.3 * Math.sin(t * 0.06), Math.cos(az) * rad); camera.lookAt(0, -0.1, 0); camera.updateMatrixWorld();
+  // camera: per-scene shot, eased transitions
+  const camAt = (m, tt) => { const c = CAM[m], lt = tt - SC[m - 1].start, dur = SC[m - 1].end - SC[m - 1].start, q = Math.max(0, Math.min(1.3, lt / dur));
+    const az = (c[0] + c[4] * lt) * Math.PI / 180, el = c[1] * Math.PI / 180, dist = c[2] * (1 - c[5] * q), ty = c[7] !== undefined ? lerp(c[3], c[7], ease(q)) : c[3];
+    return [az, el, dist, ty, c[6] || 30]; };
+  let cp = camAt(n, t); if (n > 1) { const uc = ease((t - SC[n - 1].start) / 0.85); const pp = camAt(n - 1, t); cp = cp.map((v, i) => lerp(pp[i], v, uc)); }
+  { const [az, el, dist, ty, fov] = cp; const hs = 0.06 * Math.sin(t * 0.9), vs = 0.05 * Math.sin(t * 0.7 + 1);
+    camera.position.set(Math.sin(az) * Math.cos(el) * dist + hs, ty + Math.sin(el) * dist + vs, Math.cos(az) * Math.cos(el) * dist);
+    camera.up.set(0, 1, 0); if (Math.abs(el) > 1.2) camera.up.set(-Math.sin(az), 0, -Math.cos(az));
+    camera.lookAt(0, ty, 0); if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); } camera.updateMatrixWorld(); }
+  const lt0 = t - SC[n - 1].start;
+  bloom.strength = 0.55 + (FLASH.has(n) ? 0.8 * Math.exp(-lt0 / 0.28) : 0);
   dmat.uniforms.uT.value = t; dmat.uniforms.uA.value = 0.4 + 0.6 * fadeAll; finish.uniforms.uT.value = t;
   beams.forEach((b, i) => b.material.uniforms.uI.value = [0.05, 0.03, 0.025, 0.04][i] * (0.5 + 0.5 * fadeAll));
   // discs
@@ -262,6 +278,14 @@ window.renderAt = (t) => {
   fig.visible = pa > .01; fig.position.set(px, FLOOR, pz); fig.rotation.y = px > .5 ? -0.3 : (px < -.5 ? 0.35 : 0); figMat.uniforms.uA.value = pa;
   figRing.position.set(px, FLOOR + .01, pz); figRing.material.opacity = pa * .7; figRing.visible = pa > .01; floorMat.uniforms.uA.value = fadeAll;
   if (ex.spot > .01) for (let i = 0; i < 160; i++) { const s = (i * .618) % 1; const yy = FLOOR + ((t * .3 + s) % 1) * 7; P(px + Math.sin(i * 7.1) * .5 * (yy - FLOOR) / 7, yy, pz + Math.cos(i * 3.3) * .4, [1.2, 1.1, .9], ex.spot * .5, .04); }
+  // shockwave ring when a disc appears
+  if (n > 1 && lt0 < 1.3) { const ph = lt0 / 1.3; for (const nm of NAMES) { if (nm[0] === 'e') continue; const a0 = dstate(nm, n - 1)[4], a1 = dstate(nm, n)[4]; if (a0 < .05 && a1 > .4) { const [x, y, z, r] = disc[nm];
+      for (let i = 0; i < 140; i++) { const th = i / 140 * Math.PI * 2; const rr = r * (1 + ph * 1.1); P(x + rr * Math.cos(th), y, z + rr * Math.sin(th), D[nm].col, (1 - ph) ** 2 * 2.2 * fadeAll, .06); } } } }
+  // spark burst on headline numbers
+  if (S[n].big && lt0 < 1.8) { const ph = lt0; const c0 = S[n].big.startsWith('+') ? [.8, 1.6, 1.0] : [1.7, 1.2, .55]; const org = disc.kaisha[4] > .1 ? [0, disc.kaisha[1] + .1, 0] : [0, 1, 0];
+    for (let i = 0; i < 220; i++) { const u1 = (i * .618) % 1, u2 = (i * .7548) % 1; const th = u1 * Math.PI * 2, ph2 = Math.acos(2 * u2 - 1); const sp = 3.5 + 3 * ((i * .37) % 1);
+      const dx = Math.sin(ph2) * Math.cos(th), dy = Math.abs(Math.cos(ph2)) * .9 + .2, dz = Math.sin(ph2) * Math.sin(th); const tt = ph * .9;
+      P(org[0] + dx * sp * tt, org[1] + dy * sp * tt - 4.9 * tt * tt, org[2] + dz * sp * tt, c0, Math.max(0, 1 - ph / 1.8) * 1.6 * fadeAll, .055); } }
   pgeo.setDrawRange(0, NP); pgeo.attributes.position.needsUpdate = true; pgeo.attributes.color.needsUpdate = true; pgeo.attributes.size.needsUpdate = true;
   composer.render();
 
@@ -280,7 +304,7 @@ window.renderAt = (t) => {
   const st = SC[n - 1].start, en = SC[n - 1].end; const ain = ease((t - st) / .55), aout = n < 20 ? 1 - ease((t - (en - .28)) / .28) : 1; const sa = ain * aout;
   if (lastSub !== n) { subEl.innerHTML = subtitleHTML(n); lastSub = n; }
   const nl = Math.round(subEl.offsetHeight / 78);
-  subEl.style.top = (nl >= 3 ? 1196 : 1236) + 'px'; subEl.style.opacity = sa; subEl.style.filter = `blur(${((1 - ain) * 8).toFixed(2)}px)`; subEl.style.transform = `translateY(${((1 - ain) * 14).toFixed(1)}px)`;
+  subEl.style.top = (nl >= 3 ? 1196 : 1236) + 'px'; subEl.style.opacity = sa; shade.style.opacity = Math.max(.5, sa); subEl.style.filter = `blur(${((1 - ain) * 8).toFixed(2)}px)`; subEl.style.transform = `translateY(${((1 - ain) * 14).toFixed(1)}px)`;
   const bg = S[n].big, bg2 = S[n].big2;
   if (bg) { const gold = bg.startsWith('+') ? '#a6f0c2' : '#ffd99a'; bigEl.style.top = '250px'; bigEl.style.fontSize = '118px'; bigEl.style.color = gold; bigEl.style.textShadow = `0 0 40px ${bg.startsWith('+') ? 'rgba(120,255,170,.45)' : 'rgba(255,190,90,.45)'}`;
     bigEl.innerHTML = bg.replace('≠', '<span style="color:#ff9a8f;font-family:sans-serif;font-weight:200">≠</span>'); bigEl.style.opacity = sa; bigEl.style.filter = `blur(${((1 - ain) * 10).toFixed(2)}px)`; bigEl.style.letterSpacing = `${(0.04 + (1 - ain) * .12).toFixed(3)}em`; }
