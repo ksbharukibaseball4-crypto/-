@@ -1,6 +1,8 @@
-# 再ビルド手順（光る円盤スタイル）
-1. フォント: `npm pack @fontsource/zen-kaku-gothic-new@5.2.5` を展開し、hv.py の FD のパスを合わせる
-2. `python3 .claude/skills/kinyu-kaisetsu-douga/scripts/tts.py scenes.json --out OUT --engine none`（timeline.json）
-3. `python3 tools/hsnd.py OUT`（効果音 audio.wav）
-4. `for i in 0 1 2 3; do python3 tools/hv.py OUT --chunk $i 4 & done; wait` → seg_*.mp4 を concat して visual.mp4
-5. `mux.py --out OUT` → `final_check.py scenes.json --out OUT`
+# 再ビルド手順（3D版：three.js をヘッドレス Chromium で描画）
+1. `cd .claude/skills/kinyu-kaisetsu-douga/render3d && npm install`（three@0.170）
+2. 作業フォルダに `tools3d/` の3ファイル、`timeline.json`・`scenes.json`、`node_modules`（上のシンボリックリンク）、
+   `fonts/`（`@fontsource/zen-kaku-gothic-new@5.2.5` の japanese 300/400/500/700/900 woff2）を置く
+3. `tts.py scenes.json --out OUT --engine none` → `python3 tools/hsnd.py OUT`（効果音）
+4. 静止画: `node drive.js still st 2.0 28.0` ／ 本番: `for i in 0 1 2; do node drive.js chunk . $i 3 & done; wait`（約12分）
+5. seg_*.mp4 を concat → OUT/visual.mp4 → `mux.py --out OUT` → `final_check.py`
+（tools/hv.py は旧2D版）

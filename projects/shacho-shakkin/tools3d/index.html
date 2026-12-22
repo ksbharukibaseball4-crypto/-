@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>f3</title>
+<style>
+@font-face{font-family:ZK;font-weight:300;src:url(fonts/zen-kaku-gothic-new-japanese-300-normal.woff2)}
+@font-face{font-family:ZK;font-weight:400;src:url(fonts/zen-kaku-gothic-new-japanese-400-normal.woff2)}
+@font-face{font-family:ZK;font-weight:500;src:url(fonts/zen-kaku-gothic-new-japanese-500-normal.woff2)}
+@font-face{font-family:ZK;font-weight:700;src:url(fonts/zen-kaku-gothic-new-japanese-700-normal.woff2)}
+@font-face{font-family:ZK;font-weight:900;src:url(fonts/zen-kaku-gothic-new-japanese-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:ZK,sans-serif}
+canvas{position:absolute;left:0;top:0}
+#ov{position:absolute;inset:0;pointer-events:none}
+svg{position:absolute;inset:0}
+.lab{position:absolute;font-weight:500;font-size:27px;letter-spacing:.18em;white-space:nowrap;transform:translate(-100%,-50%);text-shadow:0 0 14px rgba(0,0,0,.9)}
+.lab small{display:block;font-size:15px;letter-spacing:.32em;opacity:.55;font-weight:400;margin-bottom:2px}
+.big{position:absolute;left:0;width:1080px;text-align:center;font-weight:300;letter-spacing:.04em;white-space:nowrap}
+.sub{position:absolute;left:150px;width:780px;text-align:center;font-size:52px;line-height:1.5;letter-spacing:.05em;color:#bdb8c9;font-weight:400;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.sub b{font-weight:900;color:#fff}
+.note{position:absolute;left:150px;width:780px;top:180px;text-align:center;font-size:22px;line-height:1.6;letter-spacing:.06em;color:rgba(170,166,186,.8)}
+.word{position:absolute;font-weight:300;color:#e8e4f0;white-space:nowrap;transform:translate(-50%,-50%);letter-spacing:.1em}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="ov"><svg id="svg" width="1080" height="1920"></svg></div>
+<script type="module" src="scene.js"></script>
+</body></html>
