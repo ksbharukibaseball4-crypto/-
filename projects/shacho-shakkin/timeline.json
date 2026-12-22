@@ -1,0 +1,769 @@
+{
+ "engine": "none",
+ "duration": 77.6,
+ "fps": 30,
+ "scenes": [
+  {
+   "index": 0,
+   "start": 0.0,
+   "end": 3.22,
+   "speech": 2.4,
+   "chunks": [
+    {
+     "display": "結局あなたは、",
+     "reading": "結局あなたは、",
+     "sentence": 0,
+     "start": 0.12,
+     "end": 0.92
+    },
+    {
+     "display": "今の生活を",
+     "reading": "今の生活を",
+     "sentence": 0,
+     "start": 0.92,
+     "end": 1.587
+    },
+    {
+     "display": "変えられません。",
+     "reading": "変えられません。",
+     "sentence": 0,
+     "start": 1.587,
+     "end": 2.52
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "start": 3.22,
+   "end": 7.64,
+   "speech": 3.6,
+   "chunks": [
+    {
+     "display": "それは",
+     "reading": "それは",
+     "sentence": 1,
+     "start": 3.34,
+     "end": 3.74
+    },
+    {
+     "display": "「お金を稼ぐこと」の",
+     "reading": "「お金を稼ぐこと」の",
+     "sentence": 1,
+     "start": 3.74,
+     "end": 5.073
+    },
+    {
+     "display": "本質を",
+     "reading": "本質を",
+     "sentence": 1,
+     "start": 5.073,
+     "end": 5.473
+    },
+    {
+     "display": "理解していないからです。",
+     "reading": "理解していないからです。",
+     "sentence": 1,
+     "start": 5.473,
+     "end": 6.94
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "start": 7.64,
+   "end": 11.393,
+   "speech": 2.933,
+   "chunks": [
+    {
+     "display": "なぜみんな",
+     "reading": "なぜみんな",
+     "sentence": 2,
+     "start": 7.76,
+     "end": 8.427
+    },
+    {
+     "display": "「事業をしろ、",
+     "reading": "「事業をしろ、",
+     "sentence": 2,
+     "start": 8.427,
+     "end": 9.227
+    },
+    {
+     "display": "事業をしろ」と",
+     "reading": "事業をしろ」と",
+     "sentence": 2,
+     "start": 9.227,
+     "end": 10.16
+    },
+    {
+     "display": "言うのか。",
+     "reading": "言うのか。",
+     "sentence": 2,
+     "start": 10.16,
+     "end": 10.693
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "start": 11.393,
+   "end": 16.213,
+   "speech": 4.0,
+   "chunks": [
+    {
+     "display": "「サラリーマンの稼ぎには",
+     "reading": "「サラリーマンの稼ぎには",
+     "sentence": 3,
+     "start": 11.513,
+     "end": 13.113
+    },
+    {
+     "display": "限界がある」。",
+     "reading": "限界がある」。",
+     "sentence": 3,
+     "start": 13.113,
+     "end": 13.913
+    },
+    {
+     "display": "そんなことは",
+     "reading": "そんなことは",
+     "sentence": 4,
+     "start": 13.913,
+     "end": 14.713
+    },
+    {
+     "display": "分かっている。",
+     "reading": "分かっている。",
+     "sentence": 4,
+     "start": 14.713,
+     "end": 15.513
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "start": 16.213,
+   "end": 19.167,
+   "speech": 2.133,
+   "chunks": [
+    {
+     "display": "でも、",
+     "reading": "でも、",
+     "sentence": 5,
+     "start": 16.333,
+     "end": 16.6
+    },
+    {
+     "display": "やみくもに",
+     "reading": "やみくもに",
+     "sentence": 5,
+     "start": 16.6,
+     "end": 17.267
+    },
+    {
+     "display": "事業なんて",
+     "reading": "事業なんて",
+     "sentence": 5,
+     "start": 17.267,
+     "end": 17.933
+    },
+    {
+     "display": "できない。",
+     "reading": "できない。",
+     "sentence": 5,
+     "start": 17.933,
+     "end": 18.467
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "start": 19.167,
+   "end": 24.92,
+   "speech": 4.933,
+   "chunks": [
+    {
+     "display": "そう思っている",
+     "reading": "そう思っている",
+     "sentence": 6,
+     "start": 19.287,
+     "end": 20.22
+    },
+    {
+     "display": "あなたに、",
+     "reading": "あなたに、",
+     "sentence": 6,
+     "start": 20.22,
+     "end": 20.753
+    },
+    {
+     "display": "大多数の",
+     "reading": "大多数の",
+     "sentence": 6,
+     "start": 20.753,
+     "end": 21.287
+    },
+    {
+     "display": "中小企業オーナーの",
+     "reading": "中小企業オーナーの",
+     "sentence": 6,
+     "start": 21.287,
+     "end": 22.487
+    },
+    {
+     "display": "生き方の仕組みを",
+     "reading": "生き方の仕組みを",
+     "sentence": 6,
+     "start": 22.487,
+     "end": 23.553
+    },
+    {
+     "display": "解説します。",
+     "reading": "解説します。",
+     "sentence": 6,
+     "start": 23.553,
+     "end": 24.22
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "start": 24.92,
+   "end": 29.873,
+   "speech": 4.133,
+   "chunks": [
+    {
+     "display": "まず、",
+     "reading": "まず、",
+     "sentence": 7,
+     "start": 25.04,
+     "end": 25.307
+    },
+    {
+     "display": "日本の企業の",
+     "reading": "日本の企業の",
+     "sentence": 7,
+     "start": 25.307,
+     "end": 26.107
+    },
+    {
+     "display": "約8割は、",
+     "reading": "約8割は、",
+     "sentence": 7,
+     "start": 26.107,
+     "end": 26.64
+    },
+    {
+     "display": "銀行などの金融機関から",
+     "reading": "銀行などの金融機関から",
+     "sentence": 7,
+     "start": 26.64,
+     "end": 28.107
+    },
+    {
+     "display": "借入をしています。",
+     "reading": "借入をしています。",
+     "sentence": 7,
+     "start": 28.107,
+     "end": 29.173
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "start": 29.873,
+   "end": 34.293,
+   "speech": 3.6,
+   "chunks": [
+    {
+     "display": "これは",
+     "reading": "これは",
+     "sentence": 8,
+     "start": 29.993,
+     "end": 30.393
+    },
+    {
+     "display": "個人の借入れとは違い、",
+     "reading": "個人の借入れとは違い、",
+     "sentence": 8,
+     "start": 30.393,
+     "end": 31.727
+    },
+    {
+     "display": "利率が低い。",
+     "reading": "利率が低い。",
+     "sentence": 8,
+     "start": 31.727,
+     "end": 32.393
+    },
+    {
+     "display": "年4〜5%ほどです。",
+     "reading": "年4〜5%ほどです。",
+     "sentence": 9,
+     "start": 32.393,
+     "end": 33.593
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "start": 34.293,
+   "end": 38.18,
+   "speech": 3.067,
+   "chunks": [
+    {
+     "display": "借入で",
+     "reading": "借入で",
+     "sentence": 10,
+     "start": 34.413,
+     "end": 34.813
+    },
+    {
+     "display": "事業をして、",
+     "reading": "事業をして、",
+     "sentence": 10,
+     "start": 34.813,
+     "end": 35.48
+    },
+    {
+     "display": "自分の給与も",
+     "reading": "自分の給与も",
+     "sentence": 10,
+     "start": 35.48,
+     "end": 36.28
+    },
+    {
+     "display": "そこから",
+     "reading": "そこから",
+     "sentence": 10,
+     "start": 36.28,
+     "end": 36.813
+    },
+    {
+     "display": "支払います。",
+     "reading": "支払います。",
+     "sentence": 10,
+     "start": 36.813,
+     "end": 37.48
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "start": 38.18,
+   "end": 42.067,
+   "speech": 3.067,
+   "chunks": [
+    {
+     "display": "借りたお金は",
+     "reading": "借りたお金は",
+     "sentence": 11,
+     "start": 38.3,
+     "end": 39.1
+    },
+    {
+     "display": "売上じゃない。",
+     "reading": "売上じゃない。",
+     "sentence": 11,
+     "start": 39.1,
+     "end": 39.9
+    },
+    {
+     "display": "だから",
+     "reading": "だから",
+     "sentence": 12,
+     "start": 39.9,
+     "end": 40.3
+    },
+    {
+     "display": "税金も",
+     "reading": "税金も",
+     "sentence": 12,
+     "start": 40.3,
+     "end": 40.7
+    },
+    {
+     "display": "かからない。",
+     "reading": "かからない。",
+     "sentence": 12,
+     "start": 40.7,
+     "end": 41.367
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "start": 42.067,
+   "end": 46.353,
+   "speech": 3.467,
+   "chunks": [
+    {
+     "display": "要は、",
+     "reading": "要は、",
+     "sentence": 13,
+     "start": 42.187,
+     "end": 42.453
+    },
+    {
+     "display": "借入で生活しながら、",
+     "reading": "借入で生活しながら、",
+     "sentence": 13,
+     "start": 42.453,
+     "end": 43.653
+    },
+    {
+     "display": "会社に",
+     "reading": "会社に",
+     "sentence": 13,
+     "start": 43.653,
+     "end": 44.053
+    },
+    {
+     "display": "キャッシュを",
+     "reading": "キャッシュを",
+     "sentence": 13,
+     "start": 44.053,
+     "end": 44.853
+    },
+    {
+     "display": "貯めるんです。",
+     "reading": "貯めるんです。",
+     "sentence": 13,
+     "start": 44.853,
+     "end": 45.653
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "start": 46.353,
+   "end": 50.107,
+   "speech": 2.933,
+   "chunks": [
+    {
+     "display": "1000万円を",
+     "reading": "いっせんまんえんを",
+     "sentence": 14,
+     "start": 46.473,
+     "end": 47.407
+    },
+    {
+     "display": "年4%で借りて、",
+     "reading": "年4%で借りて、",
+     "sentence": 14,
+     "start": 47.407,
+     "end": 48.34
+    },
+    {
+     "display": "年10%で回せば、",
+     "reading": "年10%で回せば、",
+     "sentence": 14,
+     "start": 48.34,
+     "end": 49.407
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "start": 50.107,
+   "end": 53.06,
+   "speech": 2.133,
+   "chunks": [
+    {
+     "display": "利息を",
+     "reading": "利息を",
+     "sentence": 15,
+     "start": 50.227,
+     "end": 50.627
+    },
+    {
+     "display": "払っても、",
+     "reading": "払っても、",
+     "sentence": 15,
+     "start": 50.627,
+     "end": 51.16
+    },
+    {
+     "display": "毎年60万円が",
+     "reading": "毎年ろくじゅうまんえんが",
+     "sentence": 15,
+     "start": 51.16,
+     "end": 52.093
+    },
+    {
+     "display": "残る。",
+     "reading": "残る。",
+     "sentence": 15,
+     "start": 52.093,
+     "end": 52.36
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "start": 53.06,
+   "end": 57.347,
+   "speech": 3.467,
+   "chunks": [
+    {
+     "display": "返す時期が来たら",
+     "reading": "返す時期が来たら",
+     "sentence": 16,
+     "start": 53.18,
+     "end": 54.247
+    },
+    {
+     "display": "また借りる。",
+     "reading": "また借りる。",
+     "sentence": 16,
+     "start": 54.247,
+     "end": 54.913
+    },
+    {
+     "display": "借入を",
+     "reading": "借入を",
+     "sentence": 17,
+     "start": 54.913,
+     "end": 55.313
+    },
+    {
+     "display": "少しずつ",
+     "reading": "少しずつ",
+     "sentence": 17,
+     "start": 55.313,
+     "end": 55.847
+    },
+    {
+     "display": "増やしていく。",
+     "reading": "増やしていく。",
+     "sentence": 17,
+     "start": 55.847,
+     "end": 56.647
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "start": 57.347,
+   "end": 60.967,
+   "speech": 2.8,
+   "chunks": [
+    {
+     "display": "これを",
+     "reading": "これを",
+     "sentence": 18,
+     "start": 57.467,
+     "end": 57.867
+    },
+    {
+     "display": "何年も、",
+     "reading": "何年も、",
+     "sentence": 18,
+     "start": 57.867,
+     "end": 58.267
+    },
+    {
+     "display": "ずっと",
+     "reading": "ずっと",
+     "sentence": 18,
+     "start": 58.267,
+     "end": 58.667
+    },
+    {
+     "display": "回し続ける。",
+     "reading": "回し続ける。",
+     "sentence": 18,
+     "start": 58.667,
+     "end": 59.333
+    },
+    {
+     "display": "それが",
+     "reading": "それが",
+     "sentence": 19,
+     "start": 59.333,
+     "end": 59.733
+    },
+    {
+     "display": "目的です。",
+     "reading": "目的です。",
+     "sentence": 19,
+     "start": 59.733,
+     "end": 60.267
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "start": 60.967,
+   "end": 63.387,
+   "speech": 1.6,
+   "chunks": [
+    {
+     "display": "自宅も",
+     "reading": "自宅も",
+     "sentence": 20,
+     "start": 61.087,
+     "end": 61.487
+    },
+    {
+     "display": "法人で借りて",
+     "reading": "法人で借りて",
+     "sentence": 20,
+     "start": 61.487,
+     "end": 62.287
+    },
+    {
+     "display": "社宅に。",
+     "reading": "社宅に。",
+     "sentence": 20,
+     "start": 62.287,
+     "end": 62.687
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "start": 63.387,
+   "end": 66.073,
+   "speech": 1.867,
+   "chunks": [
+    {
+     "display": "様々な費用も",
+     "reading": "様々な費用も",
+     "sentence": 21,
+     "start": 63.507,
+     "end": 64.307
+    },
+    {
+     "display": "経費に",
+     "reading": "経費に",
+     "sentence": 21,
+     "start": 64.307,
+     "end": 64.707
+    },
+    {
+     "display": "入れられる。",
+     "reading": "入れられる。",
+     "sentence": 21,
+     "start": 64.707,
+     "end": 65.373
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "start": 66.073,
+   "end": 70.36,
+   "speech": 3.467,
+   "chunks": [
+    {
+     "display": "お金持ちは",
+     "reading": "お金持ちは",
+     "sentence": 22,
+     "start": 66.193,
+     "end": 66.86
+    },
+    {
+     "display": "借金を",
+     "reading": "借金を",
+     "sentence": 22,
+     "start": 66.86,
+     "end": 67.26
+    },
+    {
+     "display": "怖がらない。",
+     "reading": "怖がらない。",
+     "sentence": 22,
+     "start": 67.26,
+     "end": 67.927
+    },
+    {
+     "display": "回し方を",
+     "reading": "回し方を",
+     "sentence": 23,
+     "start": 67.927,
+     "end": 68.46
+    },
+    {
+     "display": "知っているからです。",
+     "reading": "知っているからです。",
+     "sentence": 23,
+     "start": 68.46,
+     "end": 69.66
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "start": 70.36,
+   "end": 74.513,
+   "speech": 3.333,
+   "chunks": [
+    {
+     "display": "この仕組みを",
+     "reading": "この仕組みを",
+     "sentence": 24,
+     "start": 70.48,
+     "end": 71.28
+    },
+    {
+     "display": "知ったあなたは、",
+     "reading": "知ったあなたは、",
+     "sentence": 24,
+     "start": 71.28,
+     "end": 72.213
+    },
+    {
+     "display": "もう",
+     "reading": "もう",
+     "sentence": 24,
+     "start": 72.213,
+     "end": 72.48
+    },
+    {
+     "display": "昨日のあなたじゃない。",
+     "reading": "昨日のあなたじゃない。",
+     "sentence": 24,
+     "start": 72.48,
+     "end": 73.813
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "start": 74.513,
+   "end": 77.6,
+   "speech": 2.267,
+   "chunks": [
+    {
+     "display": "情報提供",
+     "reading": "情報提供",
+     "sentence": 25,
+     "start": 74.633,
+     "end": 75.167
+    },
+    {
+     "display": "目的です。",
+     "reading": "目的です。",
+     "sentence": 25,
+     "start": 75.167,
+     "end": 75.7
+    },
+    {
+     "display": "投資判断は",
+     "reading": "投資判断は",
+     "sentence": 26,
+     "start": 75.7,
+     "end": 76.367
+    },
+    {
+     "display": "ご自身で。",
+     "reading": "ご自身で。",
+     "sentence": 26,
+     "start": 76.367,
+     "end": 76.9
+    }
+   ]
+  }
+ ]
+}

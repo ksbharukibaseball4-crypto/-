@@ -1,0 +1,171 @@
+{
+ "title": "社長が借金で回す仕組み",
+ "asof": "2026年12月時点",
+ "pr": false,
+ "voice": {
+  "cps": 7.5,
+  "tail": 0.7
+ },
+ "scenes": [
+  {
+   "role": "hook",
+   "text": "結局あなたは、/今の生活を/変えられません。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "hook",
+   "text": "それは/「お金を稼ぐこと」の/本質を/理解していないからです。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "premise",
+   "text": "なぜみんな/「事業をしろ、/事業をしろ」と/言うのか。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "premise",
+   "text": "「サラリーマンの稼ぎには/限界がある」。/そんなことは/分かっている。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "premise",
+   "text": "でも、/やみくもに/事業なんて/できない。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "premise",
+   "text": "そう思っている/あなたに、/大多数の/中小企業オーナーの/生き方の仕組みを/解説します。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "まず、/日本の企業の/約8割は、/銀行などの金融機関から/借入をしています。",
+   "visual": {
+    "type": "halo"
+   },
+   "asof": true,
+   "note": "無借金企業は21.6%（東京商工リサーチ、2022年決算・約30万社）"
+  },
+  {
+   "role": "example",
+   "text": "これは/個人の借入れとは違い、/利率が低い。/年4〜5%ほどです。",
+   "visual": {
+    "type": "halo"
+   },
+   "asof": true,
+   "note": "日本政策金融公庫 国民生活事業 基準利率 年3.85〜5.45%（無担保、2026年12月1日）／カードローン等の上限は年15〜20%（利息制限法）"
+  },
+  {
+   "role": "mechanism",
+   "text": "借入で/事業をして、/自分の給与も/そこから/支払います。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "借りたお金は/売上じゃない。/だから/税金も/かからない。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "要は、/借入で生活しながら、/会社に/キャッシュを/貯めるんです。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "example",
+   "text": "{1000万円|いっせんまんえん}を/年4%で借りて、/年10%で回せば、",
+   "visual": {
+    "type": "halo"
+   },
+   "asof": true,
+   "note": "※金利・利回りは説明用の仮定　税金は考慮せず",
+   "calc": {
+    "expr": "10000000*0.10",
+    "expect": 1000000,
+    "tol": 1
+   }
+  },
+  {
+   "role": "example",
+   "text": "利息を/払っても、/毎年{60万円|ろくじゅうまんえん}が/残る。",
+   "visual": {
+    "type": "halo"
+   },
+   "asof": true,
+   "note": "※金利・利回りは説明用の仮定　税金は考慮せず",
+   "calc": {
+    "expr": "10000000*(0.10-0.04)",
+    "expect": 600000,
+    "tol": 1
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "返す時期が来たら/また借りる。/借入を/少しずつ/増やしていく。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "これを/何年も、/ずっと/回し続ける。/それが/目的です。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "mechanism",
+   "text": "自宅も/法人で借りて/社宅に。",
+   "visual": {
+    "type": "halo"
+   },
+   "note": "役員社宅は家賃の一部を本人負担（国税庁 No.2600）"
+  },
+  {
+   "role": "mechanism",
+   "text": "様々な費用も/経費に/入れられる。",
+   "visual": {
+    "type": "halo"
+   },
+   "note": "経費は事業に必要なものに限る"
+  },
+  {
+   "role": "summary",
+   "text": "お金持ちは/借金を/怖がらない。/回し方を/知っているからです。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "summary",
+   "text": "この仕組みを/知ったあなたは、/もう/昨日のあなたじゃない。",
+   "visual": {
+    "type": "halo"
+   }
+  },
+  {
+   "role": "disclaimer",
+   "text": "情報提供/目的です。/投資判断は/ご自身で。",
+   "visual": {
+    "type": "disclaimer_halo"
+   }
+  }
+ ]
+}
